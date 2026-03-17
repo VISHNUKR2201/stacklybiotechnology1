@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | stacklyBiotech Scientific Laboratory</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+    <!-- Section 1: Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-icon"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="containerWide flex-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <ul id="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html" class="active">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="login.html" class="btn-primary">
+                    Login
+                    <div class="icon-circle">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </a>
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+            <div class="close-menu" id="close-menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="login.html" class="book-btn">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- New Banner Hero Section -->
+    <section class="about-hero">
+        <div class="hero-bg-wrapper">
+            <img src="assets/scientist-modern-equipped-medical-laboratory-examinining-drug-discovery-with-micropipette-medical-stuff-examining-vaccine-evolution-using-high-tech-technology-researching-treatment-developmen.webp"
+                alt="About Hero" class="hero-bg-img">
+            <div class="hero-overlay-dark"></div>
+        </div>
+        <div class="hero-sidebar">
+            <h1 class="hero-title reveal-item delay-100">About us</h1>
+            <nav class="breadcrumbs reveal-item delay-300">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="current">About Us</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Section 3: About Our Laboratory -->
+    <section class="about-laboratory">
+        <div class="container">
+            <div class="lab-split">
+                <!-- Left: Creative Image Composition -->
+                <div class="image-composition reveal-item delay-0">
+                    <div class="teal-dot-decoration"></div>
+                    <div class="vertical-support-label">24/7 Emergency Support</div>
+
+                    <!-- Base Image -->
+                    <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Lab Scientist" class="img-stack-base">
+
+                    <!-- Overlap Card -->
+                    <div class="img-stack-overlap reveal-item delay-200">
+                        <img src="assets/pexels-kindelmedia-8325950_1.webp" alt="Scientist Analysis">
+                        <button class="play-btn-small">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Flask Image -->
+                    <div class="img-stack-flask reveal-item delay-400">
+                        <img src="assets/about-flask-image.webp" alt="Lab Flask">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="lab-content reveal-item delay-200">
+                    <div class="subheading-pill">About Our Laboratory</div>
+                    <h2 class="section-title">Bridging theory & applied <span class="serif-italic">scientific
+                            research</span></h2>
+                    <p class="lab-desc">We take scientific theories and turn them into real-world solutions. Through
+                        accurate testing, experimentation, and analysis, our laboratory provides the foundation for
+                        meaningful discovery.</p>
+
+                    <div class="mission-vision-grid">
+                        <!-- Mission -->
+                        <div class="mv-item-v2 reveal-item delay-300">
+                            <div class="mv-icon-v2">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 3h12l1 15h-14l1-15z"></path>
+                                    <path d="M10 3v15"></path>
+                                    <path d="M14 3v15"></path>
+                                    <path d="M6 18h12"></path>
+                                </svg>
+                            </div>
+                            <h4>Our Mission</h4>
+                            <p>Our mission is to validate and conduct high-accuracy experimentation for research
+                                development.</p>
+                        </div>
+
+                        <!-- Vision -->
+                        <div class="mv-item-v2 reveal-item delay-400">
+                            <div class="mv-icon-v2">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <h4>Our Vision</h4>
+                            <p>Our vision is to become a leading laboratory provider known for precision and innovation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lab-footer">
+                        <a href="404.html" class="btn-primary">
+                            Contact Us
+                            <div class="icon-circle">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </a>
+
+                        <div class="profile-sm reveal-item delay-500">
+                            <img src="assets/pexels-kindelmedia-8326314.webp" alt="Savannah Nguyen">
+                            <div class="profile-info">
+                                <strong>Savannah Nguyen</strong>
+                                <span>Chief Researcher</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Our Approach (Refined) -->
+    <section class="approach-v2">
+        <div class="container Wide">
+            <div class="approach-card-dark reveal-item">
+                <div class="approach-grid-v2">
+                    <!-- Top Left: Heading & Block 1 -->
+                    <div class="approach-left-top reveal-item delay-100">
+                        <div class="subheading-pill"
+                            style="background: rgba(21, 178, 178, 0.2); color: white; border: none;">Our Approach</div>
+                        <h2 class="section-title white" style="font-size: 48px; margin-bottom: 40px;">Precision-driven
+                            approach <br> <span class="serif-italic" style="color: var(--primary-teal);">to scientific
+                                research</span></h2>
+
+                        <div class="approach-content-block">
+                            <h3>Objective-Driven Research Planning</h3>
+                            <p>Every project begins with a thorough understanding of research goals, scope, and
+                                regulatory requirements. We collaborate closely with clients, institutions.</p>
+                            <div class="approach-check-row">
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Client-aligned study goals
+                                </div>
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Strategic research roadmapping
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Right: Scientist Image -->
+                    <div class="approach-right-top reveal-item delay-200">
+                        <img src="assets/virolog-coducting-experiment-course-coronavirus-pandemic-with-micropipette-chemist-modern-laboratory-doing-research-using-dispenser-global-epidemic-with-covid-19.webp"
+                            alt="Scientist" class="approach-img-large">
+                    </div>
+                </div>
+
+                <div class="approach-row-bottom">
+                    <!-- Bottom Left: Lab Image -->
+                    <div class="approach-left-bottom reveal-item delay-300">
+                        <img src="assets/pexels-zandatsu-32213405.webp" alt="Laboratory Equipment"
+                            class="approach-img-large">
+                    </div>
+
+                    <!-- Bottom Right: Stacked Content -->
+                    <div class="approach-right-bottom stacked-content reveal-item delay-400">
+                        <div class="approach-content-block">
+                            <h3>Methodical Experimental Design</h3>
+                            <p>Every project begins with a thorough understanding of research goals, scope, and
+                                regulatory requirements. We collaborate closely with clients, institutions.</p>
+                            <div class="approach-check-row">
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Data-focused design strategy
+                                </div>
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Objective-driven study planning
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider-light"></div>
+
+                        <div class="approach-content-block">
+                            <h3>Advanced Laboratory Execution</h3>
+                            <p>Every project begins with a thorough understanding of research goals, scope, and
+                                regulatory requirements. We collaborate closely with clients, institutions.</p>
+                            <div class="approach-check-row">
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Strict safety and quality protocols
+                                </div>
+                                <div class="check-item-dark">
+                                    <div class="check-icon">✓</div>
+                                    Skilled laboratory professionals
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Research Solutions -->
+    <section class="research-solutions">
+        <div class="container">
+            <div class="centered-header reveal-item">
+                <div class="subheading-pill">Our Solutions</div>
+                <h2 class="section-title">Data-driven research solutions</h2>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card reveal-item delay-100">
+                    <div class="card-icon">🧫</div>
+                    <h3>Genomic Analysis</h3>
+                    <p>Comprehensive sequencing and analysis services for diverse research protocols.</p>
+                    <div class="card-stat">
+                        <span class="stat-num counter-value" data-target="33">0</span><span class="stat-unit">%</span>
+                        <span class="stat-label">Faster processing time</span>
+                    </div>
+                </div>
+                <div class="solution-card reveal-item delay-200">
+                    <div class="card-icon">🧬</div>
+                    <h3>Molecular Cloning</h3>
+                    <p>Precision cloning tools and services to accelerate your laboratory workflows.</p>
+                    <div class="card-stat">
+                        <span class="stat-num counter-value" data-target="21">0</span><span class="stat-unit">+</span>
+                        <span class="stat-label">Proprietary protocols</span>
+                    </div>
+                </div>
+                <div class="solution-card reveal-item delay-300">
+                    <div class="card-icon">🧪</div>
+                    <h3>Bio-Chemical Assays</h3>
+                    <p>Reliable assay development and testing for pharmaceutical and industrial needs.</p>
+                    <div class="card-stat">
+                        <span class="stat-num counter-value" data-target="126">0</span><span class="stat-unit">+</span>
+                        <span class="stat-label">Registered patents</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Why Choose Us (Redesign) -->
+    <section class="why-choose-v2">
+        <div class="containerWide">
+            <div class="wcu-card-dark reveal-item">
+                <div class="wcu-header reveal-item delay-100">
+                    <div class="subheading-pill"
+                        style="background: rgba(21, 178, 178, 0.2); color: white; border: none;">Why Choose Us</div>
+                    <h2 class="section-title white" style="font-size: 48px; margin-bottom: 20px;">Why our scientific
+                        <span class="serif-italic">expertise</span>
+                    </h2>
+                    <p style="max-width: 700px; margin: 0 auto; color: rgba(255,255,255,0.7); line-height: 1.6;">Our
+                        team combines domain knowledge, validated methodologies, and specialized laboratory techniques
+                        to produce data of high scientific integrity.</p>
+                </div>
+
+                <div class="wcu-grid">
+                    <!-- Column 1 -->
+                    <div class="wcu-col reveal-item delay-200">
+                        <img src="assets/pexels-kindelmedia-8326132.webp" alt="Lab Work" class="wcu-img-card"
+                            style="height: 300px;">
+                        <div class="wcu-stat-card">
+                            <div class="circular-progress" style="width: 80px; height: 80px;">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="progress-value" cx="50" cy="50" r="45" data-percent="75"></circle>
+                                </svg>
+                                <div class="progress-text" style="font-size: 16px;"><span class="counter-value"
+                                        data-target="75">0</span>%</div>
+                            </div>
+                            <div>
+                                <strong style="display: block; font-size: 18px;">High-Accuracy</strong>
+                                <span style="font-size: 14px; color: rgba(255,255,255,0.7);">Test Results</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2 (Middle Hero) -->
+                    <div class="wcu-col reveal-item delay-300">
+                        <div class="wcu-hero-card">
+                            <img src="assets/pexels-tima-miroshnichenko-9574341.webp" alt="Scientist Hero"
+                                class="wcu-hero-img" style="height: 330px;">
+                            <div class="wcu-hero-footer">
+                                <h4><span>Safety Compliance</span> <span><span class="counter-value"
+                                            data-target="90">0</span>%</span></h4>
+                                <div class="wcu-progress-container">
+                                    <div class="progress-bar" data-width="90"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="wcu-col reveal-item delay-400">
+                        <div class="wcu-precision-card">
+                            <div class="icon-v2">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 2v7.5"></path>
+                                    <path d="M14 2v7.5"></path>
+                                    <path d="M8.5 2h7"></path>
+                                    <path
+                                        d="M14 9.5c3 0 4.5 1.5 4.5 4.5v5c0 1.5-1 3-3 3h-7c-2 0-3-1.5-3-3v-5c0-3 1.5-4.5 4.5-4.5">
+                                    </path>
+                                    <path d="M11 15c0 .6-.4 1-1 1s-1-.4-1-1 .4-1 1-1 1 .4 1 1z"></path>
+                                </svg>
+                            </div>
+                            <h3><span class="counter-value" data-target="99.9">0</span>%</h3>
+                            <p>High-end analytical instruments deliver near-perfect precision in measurement.</p>
+                        </div>
+                        <img src="assets/pexels-zandatsu-32213405.webp" alt="Lab Equipment" class="wcu-img-card"
+                            style="height: 150px;">
+                    </div>
+                </div>
+
+                <div class="wcu-footer reveal-item delay-500">
+                    <div class="wcu-cta">
+                        <img src="assets/pexels-kindelmedia-8326314.webp" alt="Profile"
+                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <span>Connect with us today and take the first step toward clearer vision - <a
+                                href="contactus.html" class="wcu-cta-link">Contact Us</a></span>
+                    </div>
+                    <div class="wcu-reviews">
+                        <span>4.9/5</span>
+                        <div class="stars">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <span style="font-weight: 500; color: rgba(255,255,255,0.7);">Over 4200 Reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: What We Do (Redesign) -->
+    <section class="what-we-do-v2" style="background-color: #F2F2F2;">
+        <div class="wwd-hex-overlay"></div>
+        <div class="container">
+            <div class="wwd-split-v2">
+                <!-- Left Content -->
+                <div class="wwd-content-v2 reveal-item delay-100">
+                    <div class="subheading-pill"
+                        style="background: rgba(21, 178, 178, 0.1); color: var(--primary-teal); border: none;">What We
+                        Do</div>
+                    <h2 class="section-title">Pioneering research for a <br> <span class="serif-italic"
+                            style="color: var(--primary-teal);">smarter future</span></h2>
+                    <p class="desc-v2">We use science and research to create better, smarter solutions for the
+                        future—making life easier, industries stronger, and technology more efficient.</p>
+
+                    <div class="wwd-progress-block">
+                        <div class="wwd-progress-header">
+                            <span>Safety Compliance</span>
+                            <span><span class="counter-value" data-target="90">0</span>%</span>
+                        </div>
+                        <div class="wcu-progress-container" style="background: #e2e8f0; height: 10px;">
+                            <div class="progress-bar" data-width="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="wwd-stats-grid">
+                        <div class="wwd-stat-card-white">
+                            <div class="icon-box">🌍</div>
+                            <div class="wwd-stat-details">
+                                <span><span class="counter-value" data-target="80">0</span>%</span>
+                                <label>Global collaboration</label>
+                            </div>
+                        </div>
+                        <div class="wwd-stat-card-white">
+                            <div class="icon-box">🎧</div>
+                            <div class="wwd-stat-details">
+                                <span>24/7</span>
+                                <label>Emergency Support</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wwd-action-row">
+                        <a href="404.html" class="btn-book">
+                            Book Appointment
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                        <div class="call-info-v2">
+                            <div class="call-icon-v2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary-teal)"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="call-text-v2">
+                                <span>Call Us!</span>
+                                <strong>+123 456 789</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="wwd-visual-stack reveal-item delay-300">
+                    <div class="wwd-circle-decoration"></div>
+                    <img src="assets/what-we-do-image.webp" alt="Scientist" class="wwd-main-img">
+                    <div class="ceo-floating-card">
+                        <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Robert Fox">
+                        <div class="ceo-details">
+                            <span>Robert Fox</span>
+                            <label>CEO & Founders</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Our Team (Redesign) -->
+    <section class="team-v2">
+        <div class="containerWide">
+            <div class="team-card-dark reveal-item">
+                <div class="team-header-v2">
+                    <div class="subheading-pill"
+                        style="background: rgba(21, 178, 178, 0.2); color: white; border: none;">Our Team</div>
+                    <h2 class="section-title white">Meet our dedicated team of <br> <span class="serif-italic"
+                            style="color: var(--primary-teal);">scientific experts</span></h2>
+                </div>
+
+                <div class="team-grid-v2">
+                    <!-- Member 1 -->
+                    <div class="team-member-card-v2 reveal-item delay-100">
+                        <div class="member-img-box">
+                            <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Dr. Michael Anderson">
+                            <button class="share-btn-v2">+</button>
+                        </div>
+                        <div class="member-info-v2">
+                            <h3>Dr. Michael Anderson</h3>
+                            <span>Chief Scientific Officer</span>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-member-card-v2 reveal-item delay-200">
+                        <div class="member-img-box">
+                            <img src="assets/pexels-klaus-nielsen-6303775.webp" alt="Dr. Jonathan Miller">
+                            <button class="share-btn-v2">+</button>
+                        </div>
+                        <div class="member-info-v2">
+                            <h3>Dr. Jonathan Miller</h3>
+                            <span>Senior Research Scientist</span>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="team-member-card-v2 reveal-item delay-300">
+                        <div class="member-img-box">
+                            <img src="assets/pexels-kindelmedia-8326314.webp" alt="Dr. Emily Carter">
+                            <button class="share-btn-v2">+</button>
+                        </div>
+                        <div class="member-info-v2">
+                            <h3>Dr. Emily Carter</h3>
+                            <span>Laboratory Operations Manager</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-footer-v2 reveal-item delay-400">
+                    <div class="hours-icon">📞</div>
+                    <div class="hours-text">
+                        <strong>Working Hours:</strong> Monday-Saturday, 9:00 AM - 7:00 PM
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Technology & Infrastructure (Redesign) -->
+    <section class="tech-v2">
+        <div class="tech-hex-overlay"></div>
+        <div class="container">
+            <div class="tech-split-v2">
+                <!-- Left Visuals -->
+                <div class="tech-visual-v2 reveal-item delay-100">
+                    <img src="assets/front-view-middle-aged-scientist-special-suit-sitting-holding-flasks-with-solutions.webp"
+                        alt="Scientist" class="tech-main-img-v2">
+                    <div class="hours-card-v2">
+                        <div class="hours-header-v2">
+                            <div class="icon-circle">🕒</div>
+                            Working Hours
+                        </div>
+                        <ul class="hours-list-v2">
+                            <li>
+                                <span class="day">Mon - Fri:</span>
+                                <span class="time">09AM - 06PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Saturday:</span>
+                                <span class="time">10AM - 02PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Sunday:</span>
+                                <span class="time">Closed</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="tech-content-v2 reveal-item delay-300">
+                    <div class="subheading-pill"
+                        style="background: rgba(21, 178, 178, 0.1); color: var(--primary-teal); border: none;">
+                        Technology</div>
+                    <h2 class="section-title">Advanced technology and <br> <span class="serif-italic"
+                            style="color: var(--primary-teal);">research infrastructure</span></h2>
+                    <p class="desc-v2">Our laboratories are equipped with state-of-the-art technology and
+                        infrastructure, enabling precise, efficient, and reliable scientific investigations.</p>
+
+                    <div class="tech-stats-v2">
+                        <!-- Stat 1 -->
+                        <div class="tech-stat-item-v2">
+                            <div class="circular-progress">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="progress-value" cx="50" cy="50" r="45" data-percent="82"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="counter-value" data-target="82">0</span>%
+                                </div>
+                            </div>
+                            <h4>Data <br>Platforms</h4>
+                        </div>
+                        <!-- Stat 2 -->
+                        <div class="tech-stat-item-v2">
+                            <div class="circular-progress">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="progress-value" cx="50" cy="50" r="45" data-percent="92"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="counter-value" data-target="92">0</span>%
+                                </div>
+                            </div>
+                            <h4>Research <br>Tools</h4>
+                        </div>
+                        <!-- Stat 3 -->
+                        <div class="tech-stat-item-v2">
+                            <div class="circular-progress">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="progress-value" cx="50" cy="50" r="45" data-percent="92"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="counter-value" data-target="92">0</span>%
+                                </div>
+                            </div>
+                            <h4>Lab <br>Automation</h4>
+                        </div>
+                    </div>
+
+                    <div class="tech-action-v2">
+                        <a href="404.html" class="btn-book">
+                            Book Appointment
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                <polyline points="7 7 17 7 17 17"></polyline>
+                            </svg>
+                        </a>
+                        <div class="tech-call-v2">
+                            <div class="icon-box">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="text">
+                                <span>Call Us Today!</span>
+                                <strong>+123 456 789</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="containerWide">
+            <!-- Top Tier: Newsletter -->
+            <div class="footer-top reveal-item delay-0">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Stay updated with the latest <br>research insights</h2>
+                    <form class="newsletter-form">
+                        <div class="input-wrapper">
+                            <input type="email" placeholder="Enter Email Address*" required>
+                            <button type="button" onclick="var e=this.closest('.newsletter-form').querySelector('input[type=email]').value; if(e){location.href='404.html?email='+encodeURIComponent(e);}else{alert('Please enter your email');}" class="newsletter-btn">
+                                Subscribe
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Middle Tier: Main Links -->
+            <div class="footer-middle">
+                <div class="footer-grid">
+                    <!-- Column 1: Brand & Hours -->
+                    <div class="footer-col reveal-item delay-100">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <a href="index.html" class="logo-link">
+                                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                                </a>
+                            </div>
+                            <p class="brand-desc">We support discovery across healthcare, biotechnology, & sciences.
+                            </p>
+                        </div>
+                        <div class="working-hours">
+                            <h3 class="footer-subheading">Working Hours:</h3>
+                            <div class="hours-box">
+                                <ul class="hours-list">
+                                    <li><span>Monday - Friday:-</span> <span>10:00 - 05:00</span></li>
+                                    <li><span>Saturday:-</span> <span>10:00 - 04:00</span></li>
+                                    <li><span>Sunday:-</span> <span class="closed">Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-col reveal-item delay-200">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><span class="dot-icon"></span> Home</a></li>
+                            <li><a href="aboutus.html"><span class="dot-icon"></span> About Us</a></li>
+                            <li><a href="services.html"><span class="dot-icon"></span> Our Services</a></li>
+                            <li><a href="index.html#case-study"><span class="dot-icon"></span> Case Studies</a></li>
+                            <li><a href="contactus.html"><span class="dot-icon"></span> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Our Services -->
+                    <div class="footer-col reveal-item delay-300">
+                        <h3 class="footer-heading">Our Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="404.html"><span class="dot-icon"></span> Diagnostic Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Laboratory Analysis</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Industrial Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Clinical Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Chemical Testing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Socials -->
+                    <div class="footer-col reveal-item delay-400">
+                        <h3 class="footer-heading">Follow Us On Social</h3>
+                        <p class="social-desc">Connect with us online for updates, breakthroughs, & lab highlights.
+                        </p>
+                        <div class="social-icons">
+                            <a href="404.html" target="_blank" rel="noopener" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.778 1.163-4.931 1.163-4.931s-.297-.594-.297-1.47c0-1.378.799-2.406 1.792-2.406.845 0 1.254.634 1.254 1.396 0 .85-.54 2.122-.82 3.3-.233.985.493 1.787 1.465 1.787 1.758 0 3.109-1.854 3.109-4.531 0-2.369-1.702-4.026-4.133-4.026-2.817 0-4.471 2.112-4.471 4.297 0 .85.327 1.762.736 2.259.08.098.092.184.068.283l-.273 1.109c-.044.181-.144.22-.333.133-1.24-.576-2.012-2.384-2.012-3.837 0-3.123 2.27-5.992 6.544-5.992 3.435 0 6.105 2.448 6.105 5.719 0 3.414-2.152 6.163-5.138 6.163-1.003 0-1.946-.521-2.268-1.135l-.615 2.344c-.222.853-.822 1.924-1.226 2.583C10.077 21.893 11.021 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" target="_blank" rel="noopener" class="social-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" target="_blank" rel="noopener" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" target="_blank" rel="noopener" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.013 3.584-.07 4.85c-.054 1.17-.249 1.805-.413 2.227-.217.562-.477.96-.896 1.382-.419.419-.818.679-1.381.896-.422.164-1.057.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.013-4.85-.07c-1.17-.054-1.805-.249-2.227-.413-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.013-3.584.07-4.85c.054-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.277.057-2.148.261-2.911.558-.788.306-1.457.715-2.123 1.382-.667.666-1.076 1.335-1.382 2.123-.297.763-.501 1.634-.558 2.911-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.057 1.277.261 2.148.558 2.911.306.788.715 1.457 1.382 2.123.666.667 1.335 1.076 2.123 1.382.763.297 1.634.501 2.911.558 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.277-.057 2.148-.261 2.911-.558.788-.306 1.457-.715 2.123-1.382.667-.666 1.076-1.335 1.382-2.123.297-.763.501-1.634.558-2.911.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.057-1.277-.261-2.148-.558-2.911-.306-.788-.715-1.457-1.382-2.123-.666-.667-1.335-1.076-2.123-1.382-.763-.297-1.634-.501-2.911-.558-1.28-.058-1.688-.072-4.947-.072zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Tier: Copyright -->
+            <div class="footer-bottom reveal-item delay-500">
+                <div class="copyright-content">
+                    <p>Copyright © 2026 All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="404.html">Privacy Policy</a>
+                        <span class="sep">•</span>
+                        <a href="404.html">Legal Documents</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="about.js"></script>
+</body>
+
+</html>

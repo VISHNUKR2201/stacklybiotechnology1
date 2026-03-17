@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinician Dashboard | stacklyBiotech Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --hud-bg: #020617;
+            --hud-sidebar: rgba(15, 23, 42, 0.95);
+            --hud-glass: rgba(15, 23, 42, 0.6);
+            --hud-accent: #22d3ee;
+            --hud-accent-glow: rgba(34, 211, 238, 0.4);
+            --hud-teal: #14b8a6;
+            --hud-warn: #f59e0b;
+            --hud-danger: #ef4444;
+            --hud-success: #10b981;
+            --hud-text: #f8fafc;
+            --hud-text-dim: #94a3b8;
+            --hud-border: rgba(30, 41, 59, 0.3);
+            --font-tech: 'Orbitron', sans-serif;
+            --font-data: 'Inter', sans-serif;
+            --transition-fluid: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --scanline-opacity: 0.15;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        body {
+            background-color: var(--hud-bg);
+            color: var(--hud-text);
+            font-family: var(--font-data);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 50% -20%, #0f172a 0%, var(--hud-bg) 100%),
+                linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+            animation: gridPulse 8s infinite alternate;
+        }
+
+        @keyframes gridPulse {
+            0% {
+                background-position: center bottom, 0 0, 0 0;
+            }
+
+            100% {
+                background-position: center top, 25px 25px, 25px 25px;
+            }
+        }
+
+        /* --- Scanline Component --- */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+            background-size: 100% 4px;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: var(--scanline-opacity);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Global Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--hud-border);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--hud-accent);
+        }
+
+        /* --- Layout --- */
+        .top-header {
+            height: 75px;
+            background: var(--hud-sidebar);
+            border-bottom: 2px solid var(--hud-accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            height: 52px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px var(--hud-accent)) brightness(1.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.08) rotate(-1deg);
+            filter: drop-shadow(0 0 20px var(--hud-accent)) contrast(1.1);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-area .status-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--hud-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--hud-accent);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 16px;
+            border: 1px solid var(--hud-border);
+            position: relative;
+        }
+
+        .user-profile::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid var(--hud-accent);
+            border-left: 2px solid var(--hud-accent);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--hud-accent);
+            color: var(--hud-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-tech);
+            font-weight: 800;
+            font-size: 12px;
+            box-shadow: 0 0 15px var(--hud-accent-glow);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .user-name {
+            font-family: var(--font-tech);
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--hud-accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .user-clearance {
+            font-family: var(--font-data);
+            font-size: 9px;
+            color: var(--hud-text-dim);
+            letter-spacing: 1px;
+        }
+
+        .btn-logout {
+            font-family: var(--font-tech);
+            font-size: 10px;
+            color: var(--hud-danger);
+            text-decoration: none;
+            border: 1px solid var(--hud-danger);
+            padding: 8px 16px;
+            transition: var(--transition-fluid);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+            padding: 8px 20px;
+        }
+
+        .dashboard-container {
+            display: flex;
+            height: calc(100vh - 75px);
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(2, 6, 23, 0.8);
+            border-right: 1px solid var(--hud-border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            padding: 16px 40px;
+            font-family: var(--font-tech);
+            font-size: 11px;
+            color: var(--hud-text-dim);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: var(--transition-fluid);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-right: 2px solid transparent;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--hud-accent);
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.05));
+            border-right: 2px solid var(--hud-accent);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* --- Tech Cards (Glass-Tech Frame) --- */
+        .tech-frame {
+            background: var(--hud-glass);
+            border: 1px solid var(--hud-border);
+            position: relative;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: var(--transition-fluid);
+        }
+
+        .tech-frame:hover {
+            border-color: rgba(34, 211, 238, 0.2);
+            box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.05);
+        }
+
+        /* Corner Accents */
+        .tech-frame::before,
+        .tech-frame::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+        }
+
+        .tech-frame::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid var(--hud-accent);
+            border-left: 2px solid var(--hud-accent);
+        }
+
+        .tech-frame::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid var(--hud-accent);
+            border-right: 2px solid var(--hud-accent);
+        }
+
+        .frame-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-left: 3px solid var(--hud-accent);
+            padding-left: 15px;
+        }
+
+        .frame-header h3 {
+            font-family: var(--font-tech);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* --- Dashboard Specifics --- */
+        .operations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .tech-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tech-stat .label {
+            font-family: var(--font-tech);
+            font-size: 9px;
+            color: var(--hud-text-dim);
+            letter-spacing: 1px;
+        }
+
+        .tech-stat .value {
+            font-family: var(--font-tech);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--hud-text);
+            text-shadow: 0 0 10px var(--hud-accent-glow);
+        }
+
+        /* --- Reactive Gauges --- */
+        .command-center {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+        }
+
+        .gauge-suite {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .gauge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .gauge-svg {
+            width: 120px;
+            height: 120px;
+            transform: rotate(-90deg);
+        }
+
+        .gauge-svg circle {
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gauge-label {
+            font-family: var(--font-tech);
+            font-size: 10px;
+            color: var(--hud-accent);
+            letter-spacing: 1px;
+        }
+
+        /* --- Live Logs --- */
+        .live-log {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--hud-border);
+            height: 300px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-y: auto;
+            color: #22d3ee;
+        }
+
+        .log-line {
+            line-height: 1.6;
+            margin-bottom: 5px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .log-line .timestamp {
+            color: var(--hud-text-dim);
+        }
+
+        /* --- HUD Table --- */
+        .hud-table-wrap {
+            overflow-x: auto;
+        }
+
+        .hud-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .hud-table th {
+            text-align: left;
+            padding: 15px;
+            font-family: var(--font-tech);
+            font-size: 10px;
+            color: var(--hud-text-dim);
+            text-transform: uppercase;
+        }
+
+        .hud-table td {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--hud-border);
+            border-bottom: 1px solid var(--hud-border);
+            font-family: var(--font-tech);
+            font-size: 12px;
+        }
+
+        .hud-table td:first-child {
+            border-left: 1px solid var(--hud-border);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .hud-table td:last-child {
+            border-right: 1px solid var(--hud-border);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* --- Buttons --- */
+        .btn-tech {
+            background: transparent;
+            border: 1px solid var(--hud-accent);
+            color: var(--hud-accent);
+            font-family: var(--font-tech);
+            font-size: 10px;
+            padding: 12px 24px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: var(--transition-fluid);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-tech::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-tech:hover::before {
+            left: 100%;
+        }
+
+        .btn-tech:hover {
+            box-shadow: 0 0 30px var(--hud-accent-glow);
+            letter-spacing: 5px;
+        }
+
+        /* --- Boot Sequence Overlay --- */
+        #boot-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--hud-bg);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-tech);
+        }
+
+        .boot-text {
+            font-size: 12px;
+            color: var(--hud-accent);
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .boot-bar {
+            width: 300px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .boot-progress {
+            height: 100%;
+            background: var(--hud-accent);
+            width: 0;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 15px var(--hud-accent);
+        }
+
+        /* --- Views --- */
+        .dashboard-view {
+            display: none;
+        }
+
+        .dashboard-view.active {
+            display: block;
+            animation: viewIn 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes viewIn {
+            from {
+                opacity: 0;
+                transform: scale(0.98) translateY(10px);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- Tech Mobile Styles --- */
+        .menu-toggle {
+            display: none;
+            background: rgba(34, 211, 238, 0.05);
+            border: 1px solid var(--hud-border);
+            color: var(--hud-accent);
+            padding: 10px;
+            cursor: pointer;
+            transition: var(--transition-fluid);
+            position: relative;
+        }
+
+        .menu-toggle::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 6px;
+            height: 6px;
+            border-top: 1px solid var(--hud-accent);
+            border-left: 1px solid var(--hud-accent);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(34, 211, 238, 0.1);
+            box-shadow: 0 0 15px var(--hud-accent-glow);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 900;
+        }
+
+        /* --- Responsive Logic --- */
+        @media (max-width: 1200px) {
+            .operations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: block !important;
+                margin-right: 15px;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                z-index: 1001;
+                transition: var(--transition-fluid);
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(25px);
+                padding-top: 80px;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .close-sidebar {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                background: rgba(239, 68, 68, 0.1);
+                border: 1px solid var(--hud-danger);
+                color: var(--hud-danger);
+                width: 38px;
+                height: 38px;
+                position: absolute;
+                top: 25px;
+                right: 30px;
+                cursor: pointer;
+                transition: var(--transition-fluid);
+                box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+                border-radius: 4px;
+            }
+
+            .close-sidebar:hover {
+                background: var(--hud-danger);
+                color: white;
+            }
+
+            .main-content {
+                padding: 20px;
+                width: 100%;
+                overflow-x: hidden;
+            }
+
+            .top-header {
+                padding: 0 15px;
+            }
+
+            .settings-container {
+                grid-template-columns: 280px 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .command-center {
+                grid-template-columns: 1fr;
+            }
+
+            .operations-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .tech-frame {
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .frame-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding-left: 0;
+                border-left: none;
+                border-bottom: 2px solid var(--hud-accent);
+                padding-bottom: 15px;
+                align-items: center;
+            }
+
+            .gauge-suite {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+
+            .settings-container {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .dashboard-view h2 {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .top-header {
+                height: 56px;
+                padding: 0 10px;
+                gap: 5px;
+            }
+
+            .logo-area {
+                gap: 8px;
+            }
+
+            .brand-logo {
+                height: 42px;
+            }
+
+            .main-content {
+                padding: 15px;
+                width: 100%;
+            }
+
+            .tech-frame {
+                padding: 15px;
+                width: 100% !important;
+                box-sizing: border-box;
+            }
+
+            .frame-header h3 {
+                font-size: 11px;
+                text-align: center;
+            }
+
+            .tech-stat .value {
+                font-size: 20px;
+                text-align: center;
+            }
+
+            .tech-stat .label {
+                text-align: center;
+            }
+
+            .gauge-svg {
+                width: 100px;
+                height: 100px;
+            }
+
+            .user-profile {
+                padding: 4px 8px;
+                gap: 8px;
+                background: transparent;
+                border: none;
+            }
+
+            .user-profile::before {
+                display: none;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .header-right {
+                gap: 8px;
+            }
+
+            .btn-tech {
+                padding: 10px 15px;
+                letter-spacing: 1px;
+                font-size: 9px;
+            }
+
+            .btn-logout::before {
+                content: 'EXIT';
+                display: block;
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .btn-logout {
+                font-size: 0 !important;
+                padding: 8px 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* --- Settings Premium --- */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        .settings-sidebar {
+            background: var(--hud-sidebar);
+            border-radius: 30px;
+            padding: 20px;
+            height: fit-content;
+            border: 1px solid var(--hud-accent);
+            box-shadow: 0 0 30px var(--hud-accent-glow);
+        }
+
+        .settings-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 25px;
+            border-radius: 18px;
+            color: rgba(34, 211, 238, 0.6);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+            border: 1px solid transparent;
+        }
+
+        .settings-nav-btn:hover {
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--hud-accent);
+            transform: translateX(5px);
+            border-color: var(--hud-accent);
+        }
+
+        .settings-nav-btn.active {
+            background: var(--hud-accent);
+            color: #000;
+            box-shadow: 0 0 20px var(--hud-accent-glow);
+        }
+
+        /* --- Form Styles HUD --- */
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--hud-accent);
+            opacity: 0.8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(13, 148, 136, 0.05);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            border-radius: 14px;
+            font-size: 15px;
+            color: white;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--hud-accent);
+            background: rgba(34, 211, 238, 0.1);
+            box-shadow: 0 0 15px var(--hud-accent-glow);
+        }
+
+        .profile-header-premium {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        .avatar-edit-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr !important;
+                width: 100% !important;
+                gap: 20px !important;
+            }
+
+            .settings-sidebar {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+                gap: 10px;
+                border-radius: 20px;
+                border: 1px solid var(--hud-border);
+                width: 100% !important;
+                scrollbar-width: none;
+            }
+
+            .settings-sidebar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .settings-nav-btn {
+                padding: 10px 18px;
+                white-space: nowrap;
+                margin-bottom: 0;
+                display: flex !important;
+                font-size: 10px;
+            }
+
+            .settings-header {
+                font-size: 18px !important;
+                letter-spacing: 2px !important;
+                text-align: center;
+                margin-bottom: 20px !important;
+            }
+
+            .profile-header-premium {
+                flex-direction: column !important;
+                gap: 20px !important;
+                text-align: center !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .settings-content {
+                width: 100% !important;
+                padding: 15px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+                width: 100% !important;
+            }
+
+            .form-group {
+                text-align: center !important;
+            }
+            
+            .btn-sync-wrapper {
+                justify-content: center !important;
+                width: 100% !important;
+                margin-top: 30px !important;
+            }
+
+            .btn-hud-sync {
+                width: 100% !important;
+                max-width: 300px;
+            }
+        }
+
+        /* --- Premium Sync Button --- */
+        .btn-hud-sync {
+            background: rgba(34, 211, 238, 0.05);
+            border: 1px solid var(--hud-accent);
+            color: var(--hud-accent);
+            padding: 16px 32px;
+            font-family: var(--font-tech);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 0 20px var(--hud-accent-glow);
+        }
+
+        .btn-hud-sync:hover {
+            background: var(--hud-accent);
+            color: #000;
+            box-shadow: 0 0 40px var(--hud-accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-hud-sync::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-hud-sync:hover::after {
+            left: 100%;
+        }
+
+        .close-sidebar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div class="logo-area">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <a href="index.html" class="logo-link">
+                <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+            </a>
+        </div>
+        <div class="header-right">
+            <div class="user-profile">
+                <div class="avatar" id="header-avatar">MT</div>
+                <div class="user-info">
+                    <div class="user-name" id="header-user-name">MAYA_TECH</div>
+                    <div class="user-clearance">CLEARANCE_LVL_4</div>
+                </div>
+            </div>
+            <a href="login.html" onclick="localStorage.removeItem('stacklyBiotech_user')"
+                class="btn-logout">TERMINATE_SESSION</a>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div style="flex: 1;">
+                <a href="#" class="nav-item active" onclick="switchSection('dashboard', this)">[01] OPERATIONS HUD</a>
+                <a href="#" class="nav-item" onclick="switchSection('inventory', this)">[02] LOGISTICS & STOCK</a>
+                <a href="#" class="nav-item" onclick="switchSection('specimens', this)">[03] SPECIMEN CHAIN</a>
+                <a href="#" class="nav-item" onclick="switchSection('equipment', this)">[04] DEVICE FLEET</a>
+                <a href="#" class="nav-item" onclick="switchSection('settings', this)">[05] SYSTEM CONFIG</a>
+            </div>
+            
+            <div class="sidebar-footer" style="padding: 20px; border-top: 1px solid var(--hud-border);">
+                <a href="index.html" class="nav-item" style="padding: 12px 20px; justify-content: center; background: rgba(34, 211, 238, 0.05); border: 1px solid var(--hud-border); border-radius: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px;">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    BACK_TO_HOME
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- [01] OPERATIONS HUD -->
+            <section id="view-dashboard" class="dashboard-view active">
+                <div class="operations-grid">
+                    <div class="tech-frame">
+                        <div class="tech-stat">
+                            <span class="label">ACTIVE_NODES</span>
+                            <span class="value">14 // 16</span>
+                        </div>
+                    </div>
+                    <div class="tech-frame">
+                        <div class="tech-stat">
+                            <span class="label">THERMAL_ARRAY</span>
+                            <span class="value">22.4°C</span>
+                        </div>
+                    </div>
+                    <div class="tech-frame">
+                        <div class="tech-stat">
+                            <span class="label">DATA_THROUGHPUT</span>
+                            <span class="value">4.2 TB/s</span>
+                        </div>
+                    </div>
+                    <div class="tech-frame">
+                        <div class="tech-stat">
+                            <span class="label">UPLINK_STATUS</span>
+                            <span class="value" style="color: var(--hud-success);">SYNCHRONIZED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="command-center">
+                    <div class="tech-frame">
+                        <div class="frame-header">
+                            <h3>INSTRUMENT_ARRAY_STATUS</h3>
+                            <button class="btn-tech" style="padding: 4px 12px; font-size: 8px;" onclick="location.href='404.html'">CALIBRATE_ALL</button>
+                        </div>
+                        <div class="gauge-suite">
+                            <div class="gauge-item">
+                                <svg class="gauge-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="6" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--hud-accent)"
+                                        stroke-width="6" stroke-dasharray="282.7" stroke-dashoffset="56.5"
+                                        class="gauge-path" />
+                                </svg>
+                                <span class="gauge-label">NOVA_01</span>
+                            </div>
+                            <div class="gauge-item">
+                                <svg class="gauge-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="6" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--hud-warn)" stroke-width="6"
+                                        stroke-dasharray="282.7" stroke-dashoffset="141.3" class="gauge-path" />
+                                </svg>
+                                <span class="gauge-label">HISEQ_04</span>
+                            </div>
+                            <div class="gauge-item">
+                                <svg class="gauge-svg" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="6" />
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--hud-teal)" stroke-width="6"
+                                        stroke-dasharray="282.7" stroke-dashoffset="28.2" class="gauge-path" />
+                                </svg>
+                                <span class="gauge-label">CRYO_S3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-frame">
+                        <div class="frame-header">
+                            <h3>NEURAL_LOG_STREAM</h3>
+                        </div>
+                        <div class="live-log" id="matrix-log-container">
+                            <div class="log-line">
+                                <span class="timestamp">[09:24]</span>
+                                <span class="msg">BOOT_SEQUENCE_COMPLETE: All subsystems nominal.</span>
+                            </div>
+                            <div class="log-line">
+                                <span class="timestamp">[09:25]</span>
+                                <span class="msg">NODE_SYNC: Cluster TechSquad_03 online.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [02] LOGISTICS SYNC -->
+            <section id="view-inventory" class="dashboard-view">
+                <div class="tech-frame">
+                    <div class="frame-header">
+                        <h3>REAGENT_INVENTORY_MATRIX</h3>
+                        <button class="btn-tech" onclick="location.href='404.html'">+ NEW_ENTRY</button>
+                    </div>
+                    <div class="hud-table-wrap">
+                        <table class="hud-table">
+                            <thead>
+                                <tr>
+                                    <th>OBJECT_ID</th>
+                                    <th>IDENTIFIER</th>
+                                    <th>LIFECYCLE</th>
+                                    <th>VOL_METRIC</th>
+                                    <th>SYNC_STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#PX-901</td>
+                                    <td>DNA_POLYMERASE_B3</td>
+                                    <td style="color: var(--hud-success);">OPTIMAL</td>
+                                    <td>82%</td>
+                                    <td><button class="btn-tech"
+                                            style="padding: 4px 10px; font-size: 8px;" onclick="location.href='404.html'">RESTOCK</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#PX-882</td>
+                                    <td>ETHANOL_70_VR</td>
+                                    <td style="color: var(--hud-danger);">CRITICAL_LOW</td>
+                                    <td>12%</td>
+                                    <td><button class="btn-tech"
+                                            style="padding: 4px 10px; font-size: 8px; border-color: var(--hud-danger); color: var(--hud-danger);" onclick="location.href='404.html'">EMERG_SYNC</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#PX-773</td>
+                                    <td>CRYO_SHELL_XL</td>
+                                    <td style="color: var(--hud-warn);">BUFFER_ZONE</td>
+                                    <td>50%</td>
+                                    <td><button class="btn-tech"
+                                            style="padding: 4px 10px; font-size: 8px;" onclick="location.href='404.html'">MONITOR</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            </section>
+
+            <!-- [03] CUSTODY_CHAIN -->
+            <section id="view-specimens" class="dashboard-view">
+                <div class="tech-frame">
+                    <div class="frame-header">
+                        <h3>SPECIMEN_CUSTODY_MONITOR</h3>
+                    </div>
+                    <div class="operations-grid">
+                        <div class="tech-frame" style="background: rgba(34, 211, 238, 0.02);">
+                            <div class="tech-stat">
+                                <span class="label">INCOMING_BATCHES</span>
+                                <span class="value">05</span>
+                            </div>
+                        </div>
+                        <div class="tech-frame" style="background: rgba(34, 211, 238, 0.02);">
+                            <div class="tech-stat">
+                                <span class="label">PROCESSING_NOW</span>
+                                <span class="value">12</span>
+                            </div>
+                        </div>
+                        <div class="tech-frame" style="background: rgba(34, 211, 238, 0.02);">
+                            <div class="tech-stat">
+                                <span class="label">TOTAL_ARCHIVED</span>
+                                <span class="value">2.4k</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="live-log" style="height: 200px; margin-top: 24px;">
+                        <div class="log-line">
+                            <span class="timestamp">[10:15]</span>
+                            <span class="msg">[RECEIVE] Serum Batch #A-24 // Temp: 4.2°C // Verified.</span>
+                        </div>
+                        <div class="log-line">
+                            <span class="timestamp">[10:18]</span>
+                            <span class="msg">[PROCESS] Sample #42 // Extraction Module B // active.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- [04] FLEET_DIAGNOSTICS -->
+            <section id="view-equipment" class="dashboard-view">
+                <div class="tech-frame">
+                    <div class="frame-header">
+                        <h3>DEVICE_FLEET_ARRAY</h3>
+                    </div>
+                    <div class="operations-grid">
+                        <div class="tech-frame" style="border-left: 4px solid var(--hud-success);">
+                            <span class="label">ILLUMINA_01</span>
+                            <div style="margin-top: 10px;">
+                                <p style="font-family: var(--font-tech); font-size: 9px; color: var(--hud-text-dim);">
+                                    UPTIME: 42d 11h</p>
+                                <p
+                                    style="font-family: var(--font-tech); font-size: 14px; color: var(--hud-success); margin-top: 5px;">
+                                    HEALTH: 100%</p>
+                            </div>
+                        </div>
+                        <div class="tech-frame" style="border-left: 4px solid var(--hud-warn);">
+                            <span class="label">HISEQ_04</span>
+                            <div style="margin-top: 10px;">
+                                <p style="font-family: var(--font-tech); font-size: 9px; color: var(--hud-text-dim);">
+                                    UPTIME: 12d 04h</p>
+                                <p
+                                    style="font-family: var(--font-tech); font-size: 14px; color: var(--hud-warn); margin-top: 5px;">
+                                    HEALTH: 65%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section id="view-settings" class="dashboard-view">
+                <div class="tech-frame" style="border: none; background: transparent; padding: 0;">
+                    <h2 class="settings-header" style="font-family: var(--font-tech); letter-spacing: 4px; margin-bottom: 30px;">// SYSTEM_PREFERENCES</h2>
+
+                    <div class="settings-container">
+                        <div class="settings-sidebar" style="justify-content: center;">
+                            <div class="settings-nav-btn active">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                USER_IDENTITY
+                            </div>
+                        </div>
+
+                        <div class="tech-frame settings-content" style="flex: 1;">
+                            <div class="profile-header-premium">
+                                <div class="avatar-edit-wrapper">
+                                    <div id="settings-avatar"
+                                        style="width: 100px; height: 100px; border-radius: 50%; background: rgba(34, 211, 238, 0.05); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: var(--hud-accent); border: 2px solid var(--hud-accent); box-shadow: 0 0 25px var(--hud-accent-glow); font-family: var(--font-tech);">
+                                        JR
+                                    </div>
+                                </div>
+                                <div style="flex: 1">
+                                    <h2 id="settings-name-display"
+                                        style="color: var(--hud-accent); font-family: var(--font-tech); letter-spacing: 2px; margin-bottom: 8px;">
+                                        JOHN_RESEARCHER</h2>
+                                    <p id="settings-role-display"
+                                        style="color: var(--hud-text-dim); font-size: 11px; font-family: var(--font-tech); letter-spacing: 1px;">
+                                        CLEARANCE_LVL_4 // SENIOR_GENETICIST</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>_FIRST_NAME</label>
+                                    <input type="text" id="settings-fname" placeholder="ENTER FIRST NAME">
+                                </div>
+                                <div class="form-group">
+                                    <label>_LAST_NAME</label>
+                                    <input type="text" id="settings-lname" placeholder="ENTER LAST NAME">
+                                </div>
+                                <div class="form-group">
+                                    <label>_SYSTEM_EMAIL</label>
+                                    <input type="email" id="settings-email" placeholder="ENTER SYSTEM EMAIL">
+                                </div>
+                                <div class="form-group">
+                                    <label>_SECURE_AUTH_LEVEL</label>
+                                    <select id="settings-spec"
+                                        style="background: #0f172a; color: white; border: 1px solid var(--hud-border);">
+                                        <option value="" selected disabled>SELECT AUTH LEVEL</option>
+                                        <option>LEVEL_1_CORE</option>
+                                        <option>LEVEL_4_BIOINFORMATICS</option>
+                                        <option>ROOT_ACCESS</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="btn-sync-wrapper" style="display: flex; justify-content: flex-end; margin-top: 30px;">
+                                <button class="btn-hud-sync" onclick="saveProfile()">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M21 2v6h-6"></path>
+                                        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                                        <path d="M3 22v-6h6"></path>
+                                        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                                    </svg>
+                                    SYNC_IDENTITY_TO_CORE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- HUD CONFIG & STATE ---
+        const HUD_STATE = {
+            isBooted: false,
+            logs: [
+                "BOOT_SEQUENCE_START",
+                "KERNEL_VERSION: 4.2.0-stacklyBiotech",
+                "LOADING_UI_CORE... SUCCESS",
+                "SYNCING_NODE_SQUAD_03... DONE",
+                "ESTABLISHING_ENCRYPTED_UPLINK... VERIFIED",
+                "ACCESS_GRANTED: USER_MAYA_LEVEL_4"
+            ],
+            metrics: {
+                nova: 80,
+                hiseq: 50,
+                cryo: 93
+            }
+        };
+
+        // --- 1. Boot Sequence ---
+        function runBootSequence() {
+            const progress = document.getElementById('boot-progress');
+            const overlay = document.getElementById('boot-overlay');
+            let width = 0;
+
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        overlay.style.transition = 'opacity 1s ease';
+                        overlay.style.opacity = '0';
+                        setTimeout(() => {
+                            overlay.classList.add('hidden');
+                            HUD_STATE.isBooted = true;
+                            startLiveSystems();
+                        }, 1000);
+                    }, 500);
+                } else {
+                    width += Math.random() * 5;
+                    if (width > 100) width = 100;
+                    progress.style.width = width + '%';
+                }
+            }, 50);
+        }
+
+        // --- 2. Live Systems Controller ---
+        function startLiveSystems() {
+            initMatrixLogs();
+            animateGauges();
+            loadUserIdentity();
+            initSettings();
+        }
+
+        // --- 3. Matrix Log with Typing Effect ---
+        function initMatrixLogs() {
+            const container = document.getElementById('matrix-log-container');
+            if (!container) return;
+
+            const events = [
+                "SYNC: Remote node cluster established.",
+                "USER: Sector G access verified.",
+                "THERMAL: Core stable at 22.4°C.",
+                "NET: Data packet burst detected (4.2 TB/s).",
+                "SYSTEM: Calibration of NovaSeq #01 complete.",
+                "ALERT: Reagent stock (Ethanol) at 12%. Sync suggested.",
+                "PROCESS: Batch #42 moved to extraction."
+            ];
+
+            let logIndex = 0;
+
+            function addLogEntry(text) {
+                const now = new Date();
+                const timeStr = `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}]`;
+
+                const line = document.createElement('div');
+                line.className = 'log-line';
+                line.innerHTML = `<span class="timestamp">${timeStr}</span> <span class="msg"></span>`;
+                container.appendChild(line);
+
+                // Typing effect
+                const msgSpan = line.querySelector('.msg');
+                let charIndex = 0;
+                const type = () => {
+                    if (charIndex < text.length) {
+                        msgSpan.textContent += text.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(type, 20);
+                    }
+                };
+                type();
+
+                container.scrollTop = container.scrollHeight;
+            }
+
+            // Cycle through events
+            setInterval(() => {
+                if (HUD_STATE.isBooted) {
+                    addLogEntry(events[logIndex % events.length]);
+                    logIndex++;
+                }
+            }, 4000);
+        }
+
+        // --- 4. Reactive Gauges ---
+        function animateGauges() {
+            const paths = document.querySelectorAll('.gauge-path');
+            const radius = 45;
+            const circumference = 2 * Math.PI * radius;
+
+            paths.forEach((path, idx) => {
+                const values = [HUD_STATE.metrics.nova, HUD_STATE.metrics.hiseq, HUD_STATE.metrics.cryo];
+                const targetVal = values[idx] || 0;
+                const offset = circumference - (targetVal / 100) * circumference;
+
+                path.style.strokeDasharray = `${circumference} ${circumference}`;
+                path.style.strokeDashoffset = offset;
+            });
+        }
+
+        // --- Navigation Management ---
+        function switchSection(sectionId, element) {
+            // Update nav active state
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            }
+
+            // Switch views
+            document.querySelectorAll('.dashboard-view').forEach(view => view.classList.remove('active'));
+            const targetView = document.getElementById('view-' + sectionId);
+            if (targetView) targetView.classList.add('active');
+
+            // Auto-close sidebar on mobile
+            if (window.innerWidth <= 1024) {
+                toggleSidebar();
+            }
+        }
+
+        function saveProfile() {
+            const fname = document.getElementById('settings-fname').value.trim();
+            const lname = document.getElementById('settings-lname').value.trim();
+            const email = document.getElementById('settings-email').value.trim();
+            const spec = document.getElementById('settings-spec').value.trim();
+
+            if (!fname || !lname || !email || !spec) {
+                alert('please fill the fields');
+                return;
+            }
+
+            const btn = document.querySelector('button[onclick="saveProfile()"]');
+            btn.innerHTML = 'Updating Secure Core...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                location.href = '404.html';
+            }, 1000);
+        }
+
+        // --- 6. Global Settings & Identity ---
+        function loadUserIdentity() {
+            let userData;
+            try {
+                userData = JSON.parse(localStorage.getItem('stacklyBiotech_user'));
+            } catch(e) {
+                console.error("Session error:", e);
+            }
+
+            if (!userData) {
+                // Fallback for demonstration/direct access
+                userData = {
+                    name: "Dr. Maya Tech",
+                    email: "m.tech@stacklyBiotech.ai",
+                    role: "Clinician"
+                };
+            }
+
+            if (userData.name) {
+                const shortName = userData.name.split(' ').map(n => n[0]).join('');
+                document.getElementById('header-avatar').textContent = shortName;
+                document.getElementById('header-user-name').textContent = userData.name.toUpperCase().replace(' ', '_');
+
+                // Settings page sync removed - manual entry required for validation
+                if (document.getElementById('settings-name-display')) {
+                    document.getElementById('settings-name-display').textContent = userData.name.toUpperCase().replace(' ', '_');
+                    document.getElementById('settings-role-display').textContent = `CLEARANCE_LVL_4 // ${userData.role || 'CLINICIAN'}`.toUpperCase();
+                }
+            }
+        }
+
+        function initSettings() {
+            const slider = document.getElementById('scanline-intensity-slider');
+            const scanlines = document.querySelector('.scanlines');
+            if (slider && scanlines) {
+                slider.addEventListener('input', (e) => {
+                    scanlines.style.opacity = e.target.value / 100;
+                });
+            }
+        }
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            runBootSequence();
+
+            // Mobile Sidebar Toggle
+            window.toggleSidebar = function () {
+                const sidebar = document.querySelector('.sidebar');
+                const overlay = document.querySelector('.sidebar-overlay');
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+
+                if (sidebar.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Services | stacklyBiotech - Laboratory & Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0d3446;
+            --primary-teal: #15b2b2;
+            --text-slate: #1e293b;
+            --bg-light: #F2F2F2;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-slate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary-dark);
+        }
+
+        .serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary-teal);
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        .containerWide {
+            max-width: 1540px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 992px) {
+            .containerWide {
+                padding: 0 20px;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 0;
+            z-index: 1000;
+        }
+
+        .flex-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .logo-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Brand Logo Utility */
+        .brand-logo {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        .nav-arrow::after {
+            content: '›';
+            display: inline-block;
+            transform: rotate(90deg);
+            font-size: 14px;
+            margin-top: -2px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary-teal);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .icon-circle {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: #009999;
+            transform: translateY(-2px);
+        }
+
+        /* Banner Hero */
+        .page-banner {
+            height: 60vh;
+            background-image: linear-gradient(rgba(13, 52, 70, 0.8), rgba(13, 52, 70, 0.8)), url('assets/scientist-modern-equipped-medical-laboratory-examinining-drug-discovery-with-micropipette-medical-stuff-examining-vaccine-evolution-using-high-tech-technology-researching-treatment-developmen.webp');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .banner-overlay-teal {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-teal);
+            padding: 60px 100px 60px 150px;
+            border-radius: 0 100px 100px 0;
+            color: var(--white);
+            z-index: 10;
+        }
+
+        .banner-overlay-teal h1 {
+            color: var(--white);
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .breadcrumbs a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .breadcrumbs span {
+            color: var(--primary-dark);
+        }
+
+        /* Reveal System */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        /* Section 1: Services Grid */
+        .services-section {
+            padding: 120px 0;
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .subheading-pill {
+            display: inline-block;
+            background: rgba(21, 178, 178, 0.1);
+            color: var(--primary-teal);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-teal);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-light);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary-teal);
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .learn-more {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .learn-more i {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .learn-more i {
+            background: var(--primary-teal);
+            color: var(--white);
+            border-color: var(--primary-teal);
+        }
+
+        /* Section 2: Metrics */
+        .metrics-bar {
+            background-color: var(--primary-dark);
+            padding: 80px 0;
+            color: var(--white);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section 3: Feature Highlight */
+        .feature-highlight {
+            padding: 140px 0;
+        }
+
+        .feature-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .feature-visual {
+            position: relative;
+            padding-bottom: 60px;
+        }
+
+        .main-feat-img {
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1);
+        }
+
+        .feat-card-float {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            border-left: 6px solid var(--primary-teal);
+        }
+
+        /* Section 4: Process */
+        .process-section {
+            padding: 120px 0;
+            background-color: var(--bg-light);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-steps::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border: 2px solid var(--primary-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-teal);
+            margin: 0 auto 30px;
+            transition: var(--transition);
+        }
+
+        .step-item:hover .step-number {
+            background: var(--primary-teal);
+            color: var(--white);
+        }
+
+        /* Footer Section */
+        .site-footer {
+            background-color: #071521;
+            background-image:
+                linear-gradient(rgba(7, 21, 33, 0.85), rgba(7, 21, 33, 0.95)),
+                url('assets/Gemini_Generated_Image_3y7lrw3y7lrw3y7l.webp');
+            background-size: cover;
+            background-position: center;
+            color: #e2e8f0;
+            padding: 100px 0 0;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill-rule='evenodd' stroke='rgba(255,255,255,0.05)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .site-footer .containerWide {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-top {
+            padding-bottom: 80px;
+        }
+
+        .newsletter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .main-hero h1 {
+            font-size: clamp(36px, 8vw, 76px);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-title {
+            font-size: 42px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.1;
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .newsletter-form {
+            flex: 1.2;
+            max-width: 600px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            padding: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background: #15b2b2;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-middle {
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 60px;
+        }
+
+        .footer-subheading {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .footer-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .brand-desc {
+            margin-top: 25px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #94a3b8;
+            max-width: 320px;
+        }
+
+        .working-hours {
+            margin-top: 45px;
+        }
+
+        .hours-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+        }
+
+        .hours-list li span:last-child {
+            color: white;
+            font-weight: 600;
+        }
+
+        .footer-links li {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .dot-icon {
+            width: 6px;
+            height: 2px;
+            background: #15b2b2;
+            display: inline-block;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: #15b2b2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copyright-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .footer-legal a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        /* Mobile Menu & Hamburger - Hidden by default for Desktop */
+        .mobile-menu,
+        .hamburger {
+            display: none;
+        }
+
+        /* Mobile Menu Overlay Styles */
+        /* ---- Responsive ---- */
+        @media (max-width: 992px) {
+
+            .nav-links,
+            .header-cta .btn-primary {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                width: 45px;
+                height: 45px;
+                background: linear-gradient(135deg, #00B5B5 0%, #15b2b2 100%);
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                gap: 4px;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 20px;
+                height: 2px;
+                background: white;
+            }
+
+            .mobile-menu {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(180deg, #15b2b2 0%, #0d3446 100%);
+                z-index: 2000;
+                display: flex;
+                flex-direction: column;
+                padding: 30px 40px;
+                transform: translateY(-100%);
+                transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+                overflow-y: auto;
+            }
+
+            .mobile-menu.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 50px;
+            }
+
+            .close-menu {
+                width: 45px;
+                height: 45px;
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .mobile-nav-list {
+                list-style: none;
+                padding: 0;
+            }
+
+            .mobile-nav-list li {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .mobile-nav-list a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 0;
+                color: white;
+                text-decoration: none;
+                font-size: 20px;
+                font-weight: 600;
+                font-family: 'Outfit', sans-serif;
+            }
+
+            .mobile-nav-list a.book-btn {
+                background: #00B5B5;
+                padding: 20px 25px;
+                border-radius: 10px;
+                margin-top: 30px;
+                justify-content: center;
+            }
+
+            /* Banner */
+            .page-banner {
+                height: auto;
+                min-height: 300px;
+                padding: 80px 0 40px;
+                align-items: flex-end;
+            }
+
+            .banner-overlay-teal {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                padding: 30px 25px;
+                border-radius: 0 20px 20px 0;
+                width: 90%;
+                max-width: 500px;
+            }
+
+            .banner-overlay-teal h1 {
+                font-size: clamp(24px, 6vw, 36px);
+            }
+
+            /* Metrics */
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .metric-value {
+                font-size: 48px;
+            }
+
+            /* Services */
+            .services-section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: clamp(26px, 5vw, 40px);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            /* Feature Highlight */
+            .feature-highlight {
+                padding: 80px 0;
+            }
+
+            .feature-split {
+                grid-template-columns: 1fr;
+                gap: 80px;
+            }
+
+            .feat-card-float {
+                position: static;
+                margin-top: 20px;
+                max-width: 100%;
+                border-radius: 20px;
+            }
+
+            /* Process */
+            .process-section {
+                padding: 80px 0;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .process-steps::after {
+                display: none;
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            .newsletter-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .metrics-grid,
+            .services-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            /* Footer & Newsletter Centering */
+            .newsletter-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .newsletter-title {
+                font-size: 32px;
+                width: 100%;
+            }
+
+            .newsletter-form {
+                width: 100%;
+            }
+
+            .input-wrapper {
+                flex-direction: column;
+                border-radius: 20px;
+                padding: 10px;
+                gap: 10px;
+                overflow: hidden;
+            }
+
+            .newsletter-form input {
+                width: 100%;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .newsletter-btn {
+                width: 100%;
+                justify-content: center;
+                border-radius: 10px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                text-align: center !important;
+                gap: 50px;
+            }
+
+            .footer-grid>div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-grid>div .logo {
+                justify-content: center;
+            }
+
+            .copyright-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .footer-legal {
+                justify-content: center;
+            }
+
+            .banner-overlay-teal {
+                width: 100%;
+                border-radius: 0;
+                padding: 25px 20px;
+            }
+
+            .banner-overlay-teal h1 {
+                font-size: clamp(22px, 7vw, 30px);
+            }
+
+            .service-card {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="containerWide flex-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <ul id="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="login.html" class="btn-primary">
+                    Login
+                    <div class="icon-circle">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </a>
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+            <div class="close-menu" id="close-menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="login.html" class="book-btn">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="page-banner">
+        <div class="banner-overlay-teal reveal-item">
+            <h1>Our Expert <br>Scientific Services</h1>
+            <div class="breadcrumbs">
+                <a href="404.html">Home</a>
+                <span style="color: white; opacity: 0.5;">/</span>
+                <span>Services</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Bar -->
+    <section class="metrics-bar">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-item reveal-item delay-100">
+                    <span class="metric-value counter" data-target="250">0</span>
+                    <span class="metric-label">Research Projects</span>
+                </div>
+                <div class="metric-item reveal-item delay-200">
+                    <span class="metric-value counter" data-target="45">0</span>
+                    <span class="metric-label">Expert Scientists</span>
+                </div>
+                <div class="metric-item reveal-item delay-300">
+                    <span class="metric-value counter" data-target="99">0</span>
+                    <span class="metric-label">Success Rate</span>
+                </div>
+                <div class="metric-item reveal-item delay-400">
+                    <span class="metric-value counter" data-target="15">0</span>
+                    <span class="metric-label">Award Winning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <div class="subheading-pill">What We Offer</div>
+                <h2 class="section-title">Comprehensive solutions for <br> <span class="serif-italic">modern
+                        biotechnology</span></h2>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal-item delay-100">
+                    <div class="service-icon">🧬</div>
+                    <h3>Genomic Analysis</h3>
+                    <p>Advanced DNA sequencing and mutation mapping to uncover genetic blueprints for health and
+                        research.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card reveal-item delay-200">
+                    <div class="service-icon">🧪</div>
+                    <h3>Drug Discovery</h3>
+                    <p>Screening and optimizing therapeutic compounds using high-throughput laboratory automation.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card reveal-item delay-300">
+                    <div class="service-icon">🔬</div>
+                    <h3>Microbiology</h3>
+                    <p>In-depth study of microorganisms to develop new vaccines and antimicrobial treatments.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card reveal-item delay-100">
+                    <div class="service-icon">🥗</div>
+                    <h3>Food Technology</h3>
+                    <p>Enhancing food safety and nutritional profiles through molecular biology and bio-engineering.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card reveal-item delay-200">
+                    <div class="service-icon">💧</div>
+                    <h3>Environmental Bio</h3>
+                    <p>Bioremediation solutions to restore ecosystems and monitor environmental health monitors.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card reveal-item delay-300">
+                    <div class="service-icon">📊</div>
+                    <h3>Bioinformatics</h3>
+                    <p>Computational tools to analyze complex biological data and predictive modeling for research.</p>
+                    <a href="404.html" class="learn-more">Learn More <i>→</i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlight -->
+    <section class="feature-highlight">
+        <div class="container">
+            <div class="feature-split">
+                <div class="feature-visual reveal-item delay-100">
+                    <img src="assets/group-scientists-wearing-lab-coat-working-laboratory-while-examining-biochemistry-sample-test-tube-scientific-instruments.webp"
+                        alt="Service Detail" class="main-feat-img">
+                    <div class="feat-card-float">
+                        <h4 style="font-size: 24px; margin-bottom: 10px;">Precision Diagnostics</h4>
+                        <p style="font-size: 14px; color: #64748b;">Delivering incredibly accurate results through
+                            state-of-the-art diagnostic protocols.</p>
+                    </div>
+                </div>
+                <div class="feature-content reveal-item delay-300">
+                    <div class="subheading-pill">Why Choose Us</div>
+                    <h2 class="section-title">Global leaders in <br> <span class="serif-italic">scientific
+                            innovation</span></h2>
+                    <p style="color: #64748b; margin-bottom: 35px; font-size: 17px;">We combine decade of expertise with
+                        the world's most advanced laboratory infrastructure to deliver results that matter. Our
+                        commitment to accuracy and efficiency is unmatched in the industry.</p>
+
+                    <ul style="list-style: none; margin-bottom: 40px;">
+                        <li
+                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; font-weight: 700;">
+                            <span style="color: var(--primary-teal); font-size: 20px;">✓</span> ISO Certified Laboratory
+                            Protocols
+                        </li>
+                        <li
+                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; font-weight: 700;">
+                            <span style="color: var(--primary-teal); font-size: 20px;">✓</span> 24/7 Real-time
+                            Monitoring Systems
+                        </li>
+                        <li
+                            style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; font-weight: 700;">
+                            <span style="color: var(--primary-teal); font-size: 20px;">✓</span> Global Network of Expert
+                            Consultants
+                        </li>
+                    </ul>
+
+                    <a href="404.html" class="btn-primary">Get Consultation →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <div class="subheading-pill">Our Process</div>
+                <h2 class="section-title">How we deliver <br> <span class="serif-italic">excellence</span></h2>
+            </div>
+
+            <div class="process-steps">
+                <!-- Step 1 -->
+                <div class="step-item reveal-item delay-100">
+                    <div class="step-number">01</div>
+                    <h4 style="margin-bottom: 15px;">Consultation</h4>
+                    <p style="font-size: 14px; color: #64748b;">Defining project goals and laboratory requirements.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-item reveal-item delay-200">
+                    <div class="step-number">02</div>
+                    <h4 style="margin-bottom: 15px;">Methodology</h4>
+                    <p style="font-size: 14px; color: #64748b;">Developing custom research protocols and workflows.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-item reveal-item delay-300">
+                    <div class="step-number">03</div>
+                    <h4 style="margin-bottom: 15px;">Execution</h4>
+                    <p style="font-size: 14px; color: #64748b;">Conducting high-precision laboratory experiments.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="step-item reveal-item delay-400">
+                    <div class="step-number">04</div>
+                    <h4 style="margin-bottom: 15px;">Review</h4>
+                    <p style="font-size: 14px; color: #64748b;">Final data validation and comprehensive reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="containerWide">
+            <!-- Top Tier: Newsletter -->
+            <div class="footer-top reveal-item delay-0">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Stay updated with the latest <br>research insights</h2>
+                    <form class="newsletter-form">
+                        <div class="input-wrapper">
+                            <input type="email" placeholder="Enter Email Address*" required>
+                            <button type="button" onclick="var e=this.closest('.newsletter-form').querySelector('input[type=email]').value; if(e){location.href='404.html?email='+encodeURIComponent(e);}else{alert('Please enter your email');}" class="newsletter-btn">
+                                Subscribe
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Middle Tier: Main Links -->
+            <div class="footer-middle">
+                <div class="footer-grid">
+                    <!-- Column 1: Brand & Hours -->
+                    <div class="footer-col reveal-item delay-100">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <a href="index.html" class="logo-link">
+                                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                                </a>
+                            </div>
+                            <p class="brand-desc">We support discovery across healthcare, biotechnology, & sciences.
+                            </p>
+                        </div>
+                        <div class="working-hours">
+                            <h3 class="footer-subheading">Working Hours:</h3>
+                            <div class="hours-box">
+                                <ul class="hours-list">
+                                    <li><span>Monday - Friday:-</span> <span>10:00 - 05:00</span></li>
+                                    <li><span>Saturday:-</span> <span>10:00 - 04:00</span></li>
+                                    <li><span>Sunday:-</span> <span class="closed">Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-col reveal-item delay-200">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><span class="dot-icon"></span> Home</a></li>
+                            <li><a href="aboutus.html"><span class="dot-icon"></span> About Us</a></li>
+                            <li><a href="services.html"><span class="dot-icon"></span> Our Services</a></li>
+                            <li><a href="index.html#case-study"><span class="dot-icon"></span> Case Studies</a></li>
+                            <li><a href="contactus.html"><span class="dot-icon"></span> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Our Services -->
+                    <div class="footer-col reveal-item delay-300">
+                        <h3 class="footer-heading">Our Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="404.html"><span class="dot-icon"></span> Diagnostic Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Laboratory Analysis</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Industrial Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Clinical Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Chemical Testing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Socials -->
+                    <div class="footer-col reveal-item delay-400">
+                        <h3 class="footer-heading">Follow Us On Social</h3>
+                        <p class="social-desc">Connect with us online for updates, breakthroughs, & lab highlights.
+                        </p>
+                        <div class="social-icons">
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.778 1.163-4.931 1.163-4.931s-.297-.594-.297-1.47c0-1.378.799-2.406 1.792-2.406.845 0 1.254.634 1.254 1.396 0 .85-.54 2.122-.82 3.3-.233.985.493 1.787 1.465 1.787 1.758 0 3.109-1.854 3.109-4.531 0-2.369-1.702-4.026-4.133-4.026-2.817 0-4.471 2.112-4.471 4.297 0 .85.327 1.762.736 2.259.08.098.092.184.068.283l-.273 1.109c-.044.181-.144.22-.333.133-1.24-.576-2.012-2.384-2.012-3.837 0-3.123 2.27-5.992 6.544-5.992 3.435 0 6.105 2.448 6.105 5.719 0 3.414-2.152 6.163-5.138 6.163-1.003 0-1.946-.521-2.268-1.135l-.615 2.344c-.222.853-.822 1.924-1.226 2.583C10.077 21.893 11.021 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Tier: Copyright -->
+            <div class="footer-bottom reveal-item delay-500">
+                <div class="copyright-content">
+                    <p>Copyright © 2026 All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="404.html">Privacy Policy</a>
+                        <span class="sep">•</span>
+                        <a href="404.html">Legal Documents</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal Logic
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.classList.contains('counter')) {
+                        animateCounter(entry.target);
+                    }
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('.reveal-item, .counter').forEach(item => {
+            revealObserver.observe(item);
+        });
+
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.ceil(current);
+                }
+            }, 30);
+        }
+
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.querySelectorAll('.mobile-nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+    </script>
+</body>
+
+</html>

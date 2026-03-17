@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stacklyBiotech Portal | Research & Laboratory</title>
+    <!-- Google Fonts: Outfit, Inter, and Dancing Script for Highlight -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-teal: #15b2b2;
+            --primary-dark: #0d3446;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+            --slate: #123C52;
+            --text-gray: #64748b;
+            --border-light: #e2e8f0;
+            --shadow: 0 10px 25px rgba(13, 52, 70, 0.08);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Brand Logo Utility */
+        .brand-logo {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        /* login-specific overrides to work with global layout */
+        body {
+            background: #F2F2F2 !important;
+            color: var(--slate);
+            height: auto !important;
+            overflow: auto !important;
+            min-height: 100vh;
+        }
+
+        .auth-wrapper {
+            padding: 180px 20px 100px;
+            /* Space for navbar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 400px);
+        }
+
+        /* View Containers */
+        .view {
+            display: none;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .view.active {
+            display: flex;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        /* Auth Layout (Sign Up / Login) */
+        .auth-container {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .auth-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        .auth-card.login-card {
+            max-width: 450px;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--slate);
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input,
+        select {
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 4px rgba(21, 178, 178, 0.1);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn-teal {
+            background: var(--primary-teal);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-teal:hover {
+            background: #129c9c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(21, 178, 178, 0.3);
+        }
+
+        .auth-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .auth-footer a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader Animation -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="flask-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.5 16C18.5 18.2091 16.7091 20 14.5 20H9.5C7.29086 20 5.5 18.2091 5.5 16C5.5 15.352 5.65415 14.74 5.92889 14.1989L8.5 9.12301V5H7.5C6.94772 5 6.5 4.55228 6.5 4C6.5 3.44772 6.94772 3 7.5 3H16.5C17.0523 3 17.5 3.44772 17.5 4C17.5 4.55228 17.0523 5 16.5 5H15.5V9.12301L18.0711 14.1989C18.3459 14.74 18.5 15.352 18.5 16Z"
+                        stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1" stroke-dasharray="2 4"
+                        class="rotating-ring" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar" style="background: var(--primary-dark); padding: 20px 0;">
+        <div class="container flex-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <ul id="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pages.html">Pages </a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="login.html" class="btn-primary">
+                    Login
+                    <div class="icon-circle">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </a>
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+            <div class="close-menu" id="close-menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="login.html" class="book-btn">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Wrapper for auth cards to fit between header and footer -->
+    <div class="auth-wrapper">
+        <!-- SIGN UP VIEW -->
+        <div id="signup-view" class="view auth-container active">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Create Your Account</h1>
+                    <p>Join stacklyBiotech and start your research journey</p>
+                </div>
+                <form id="signup-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="signup-name" placeholder="Dr. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="signup-role">
+                                <option>Admin</option>
+                                <option>Researcher</option>
+                                <option>Clinician</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="signup-email" placeholder="john@stacklyBiotech.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Organization</label>
+                            <input type="text" id="signup-org" placeholder="University of Science">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signup-pass" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="signup-confirm" placeholder="••••••••">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-teal" onclick="handleSignup()">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    Already have an account? <a href="#" onclick="toggleView('login-view')">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGIN VIEW -->
+        <div id="login-view" class="view auth-container">
+            <div class="auth-card login-card">
+                <div class="auth-header">
+                    <h1>Welcome Back</h1>
+                    <p>Login to access your stacklyBiotech portal</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-grid" style="grid-template-columns: 1fr;">
+                        <div class="form-group">
+                            <label>Login As</label>
+                            <select id="login-role">
+                                <option>Admin</option>
+                                <option>Researcher</option>
+                                <option>Clinician</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="login-email" placeholder="john@stacklyBiotech.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-pass" placeholder="••••••••">
+                        </div>
+                        <div class="form-group"
+                            style="flex-direction: row; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                            </div>
+                            <a href="404.html"
+                                style="color: var(--primary-teal); font-size: 13px; text-decoration: none; font-weight: 600;">Forgot
+                                Password?</a>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-teal" onclick="login()">Login to Dashboard</button>
+                </form>
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" onclick="toggleView('signup-view')">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="containerWide">
+            <!-- Top Tier: Newsletter -->
+            <div class="footer-top reveal-item delay-0">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title" style="color: white;">Stay updated with the latest <br>research
+                        insights</h2>
+                    <form class="newsletter-form">
+                        <div class="input-wrapper">
+                            <input type="email" placeholder="Enter Email Address*" required>
+                            <button type="button"
+                                onclick="var e=this.closest('.newsletter-form').querySelector('input[type=email]').value; if(e){location.href='404.html?email='+encodeURIComponent(e);}else{alert('Please enter your email');}"
+                                class="newsletter-btn">
+                                Subscribe
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Middle Tier: Main Links -->
+            <div class="footer-middle">
+                <div class="footer-grid">
+                    <!-- Column 1: Brand & Hours -->
+                    <div class="footer-col reveal-item delay-100">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <a href="index.html" class="logo-link">
+                                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                                </a>
+                            </div>
+                            <p class="brand-desc">We support discovery across healthcare, biotechnology, & sciences.
+                            </p>
+                        </div>
+                        <div class="working-hours">
+                            <h3 class="footer-subheading">Working Hours:</h3>
+                            <div class="hours-box">
+                                <ul class="hours-list">
+                                    <li><span>Monday - Friday:-</span> <span>10:00 - 05:00</span></li>
+                                    <li><span>Saturday:-</span> <span>10:00 - 04:00</span></li>
+                                    <li><span>Sunday:-</span> <span class="closed">Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-col reveal-item delay-200">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><span class="dot-icon"></span> Home</a></li>
+                            <li><a href="aboutus.html"><span class="dot-icon"></span> About Us</a></li>
+                            <li><a href="services.html"><span class="dot-icon"></span> Our Services</a></li>
+                            <li><a href="#"><span class="dot-icon"></span> Case Studies</a></li>
+                            <li><a href="contactus.html"><span class="dot-icon"></span> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Our Services -->
+                    <div class="footer-col reveal-item delay-300">
+                        <h3 class="footer-heading">Our Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><span class="dot-icon"></span> Diagnostic Testing</a></li>
+                            <li><a href="#"><span class="dot-icon"></span> Laboratory Analysis</a></li>
+                            <li><a href="#"><span class="dot-icon"></span> Industrial Testing</a></li>
+                            <li><a href="#"><span class="dot-icon"></span> Clinical Testing</a></li>
+                            <li><a href="#"><span class="dot-icon"></span> Chemical Testing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Socials -->
+                    <div class="footer-col reveal-item delay-400">
+                        <h3 class="footer-heading">Follow Us On Social</h3>
+                        <p class="social-desc">Connect with us online for updates, breakthroughs, & lab highlights.
+                        </p>
+                        <div class="social-icons">
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.778 1.163-4.931 1.163-4.931s-.297-.594-.297-1.47c0-1.378.799-2.406 1.792-2.406.845 0 1.254.634 1.254 1.396 0 .85-.54 2.122-.82 3.3-.233.985.493 1.787 1.465 1.787 1.758 0 3.109-1.854 3.109-4.531 0-2.369-1.702-4.026-4.133-4.026-2.817 0-4.471 2.112-4.471 4.297 0 .85.327 1.762.736 2.259.08.098.092.184.068.283l-.273 1.109c-.044.181-.144.22-.333.133-1.24-.576-2.012-2.384-2.012-3.837 0-3.123 2.27-5.992 6.544-5.992 3.435 0 6.105 2.448 6.105 5.719 0 3.414-2.152 6.163-5.138 6.163-1.003 0-1.946-.521-2.268-1.135l-.615 2.344c-.222.853-.822 1.924-1.226 2.583C10.077 21.893 11.021 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.013 3.584-.07 4.85c-.054 1.17-.249 1.805-.413 2.227-.217.562-.477.96-.896 1.382-.419.419-.818.679-1.381.896-.422.164-1.057.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.013-4.85-.07c-1.17-.054-1.805-.249-2.227-.413-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.013-3.584.07-4.85c.054-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.277.057-2.148.261-2.911.558-.788.306-1.457.715-2.123 1.382-.667.666-1.076 1.335-1.382 2.123-.297.763-.501 1.634-.558 2.911-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.057 1.277.261 2.148.558 2.911.306.788.715 1.457 1.382 2.123.666.667 1.335 1.076 2.123 1.382.763.297 1.634.501 2.911.558 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.277-.057 2.148-.261 2.911-.558.788-.306 1.457-.715 2.123-1.382.667-.666 1.076-1.335 1.382-2.123.297-.763.501-1.634.558-2.911.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.057-1.277-.261-2.148-.558-2.911-.306-.788-.715-1.457-1.382-2.123-.666-.667-1.335-1.076-2.123-1.382-.763-.297-1.634-.501-2.911-.558-1.28-.058-1.688-.072-4.947-.072zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Tier: Copyright -->
+            <div class="footer-bottom reveal-item delay-500">
+                <div class="copyright-content">
+                    <p>Copyright © 2026 All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <span class="sep">•</span>
+                        <a href="#">Legal Documents</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleView(viewId) {
+            document.querySelectorAll('.view').forEach(v => {
+                v.classList.remove('active');
+            });
+            const target = document.getElementById(viewId);
+            target.classList.add('active');
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            const role = document.getElementById('login-role').value;
+
+            if (!email || !pass) {
+                alert('Please fill in both email and password.');
+                return;
+            }
+
+            if (!email.toLowerCase().endsWith('@gmail.com')) {
+                alert('your email id is incorrect');
+                return;
+            }
+
+            // Flexible Authentication: Accept any valid-looking email
+            // Generate or use stored user
+            const storedUser = JSON.parse(localStorage.getItem('stacklyBiotech_user'));
+            let currentName = 'Researcher';
+
+            if (storedUser && email.toLowerCase() === storedUser.email.toLowerCase()) {
+                currentName = storedUser.name;
+            } else {
+                // Generate a name from email prefix e.g. "john.doe@..." -> "John Doe"
+                const prefix = email.split('@')[0].split('.')[0].replace(/[0-9]/g, '');
+                currentName = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+
+                localStorage.setItem('stacklyBiotech_user', JSON.stringify({
+                    name: `Dr. ${currentName}`,
+                    email: email,
+                    role: role,
+                    password: pass
+                }));
+            }
+
+            const btn = document.querySelector('#login-view .btn-teal');
+            btn.innerHTML = 'Signing In... <span class="spinner">↻</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                let targetPage = 'dashboard.html';
+                if (role === 'Researcher') targetPage = 'dashboard2.html';
+                else if (role === 'Clinician') targetPage = 'dashboard3.html';
+                window.location.href = targetPage;
+            }, 500);
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const role = document.getElementById('signup-role').value;
+            const org = document.getElementById('signup-org').value;
+            const pass = document.getElementById('signup-pass').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            if (!name || !email || !role || !org || !pass || !confirm) {
+                alert('All fields are required. Please fill in every field.');
+                return;
+            }
+
+            if (!email.toLowerCase().endsWith('@gmail.com')) {
+                alert('your email id is incorrect');
+                return;
+            }
+
+            if (pass !== confirm) {
+                alert('Passwords do not match. Please try again.');
+                return;
+            }
+
+
+            localStorage.setItem('stacklyBiotech_user', JSON.stringify({
+                name: name,
+                email: email,
+                role: role,
+                organization: org,
+                password: pass
+            }));
+
+            const btn = document.querySelector('#signup-view .btn-teal');
+            btn.innerHTML = 'Account Created! <span class="spinner">✓</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = 'Create Account';
+                btn.disabled = false;
+                toggleView('login-view');
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>

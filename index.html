@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stacklyBiotech - Future-Focused Research Laboratory</title>
+    <!-- Google Fonts: Outfit, Inter, and Dancing Script for Highlight -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader Animation -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="flask-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.5 16C18.5 18.2091 16.7091 20 14.5 20H9.5C7.29086 20 5.5 18.2091 5.5 16C5.5 15.352 5.65415 14.74 5.92889 14.1989L8.5 9.12301V5H7.5C6.94772 5 6.5 4.55228 6.5 4C6.5 3.44772 6.94772 3 7.5 3H16.5C17.0523 3 17.5 3.44772 17.5 4C17.5 4.55228 17.0523 5 16.5 5H15.5V9.12301L18.0711 14.1989C18.3459 14.74 18.5 15.352 18.5 16Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="9" stroke="white" stroke-width="1" stroke-dasharray="2 4" class="rotating-ring"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container flex-nav">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <ul id="menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="contactus.html">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="login.html" class="btn-primary">
+                    Login
+                    <div class="icon-circle">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </a>
+                <button class="hamburger" id="hamburger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                </a>
+            </div>
+            <div class="close-menu" id="close-menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="pages.html">Pages</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+            <li><a href="login.html" class="book-btn">Login</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Hero Section -->
+    <main class="hero">
+        <!-- Video Background -->
+        <div class="hero-video">
+            <video autoplay muted loop playsinline id="bg-video">
+                <source src="assets/3191861-uhd_3840_2160_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="overlay-gradient"></div>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="subheading-pill reveal">
+                    <span class="pill-dot"></span>
+                    <span class="pill-text">Future-Focused Research Laboratory</span>
+                </div>
+                <h1 class="main-headline reveal">Supporting discovery with trusted laboratory</h1>
+                <p class="description reveal">We provide reliable laboratory services backed by scientific expertise,
+                    advanced technology, and strict quality standards to support accurate research and meaningful
+                    discoveries.</p>
+                <div class="reveal">
+                    <a href="404.html" class="btn-primary large">
+                        Explore Our Research
+                        <div class="icon-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <!-- Combined Info Card as per Screenshot -->
+                <div class="info-card-combined reveal">
+                    <div class="card-top">
+                        <div class="avatars">
+                            <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Avatar" class="avatar">
+                            <img src="assets/pexels-klaus-nielsen-6303775.webp" alt="Avatar" class="avatar">
+                            <img src="assets/pexels-kindelmedia-8326702.webp" alt="Avatar" class="avatar">
+                            <img src="assets/pexels-kindelmedia-8326314.webp" alt="Avatar" class="avatar">
+                        </div>
+                        <div class="stats-text" id="stats-counter">98%</div>
+                    </div>
+                    <div class="card-bottom">
+                        <h3>Data Accuracy & Quality</h3>
+                        <p>We maintain the highest standards of data accuracy and quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Us Statistics Section -->
+    <section class="about-stats" id="about-stats">
+        <div class="container">
+            <div class="section-header">
+                <div class="subheading-pill dark reveal">
+                    <span class="pill-dot"></span>
+                    <span class="pill-text">About Us</span>
+                </div>
+                <h2 class="section-title reveal">Dedicated to advancing science through precise testing and analysis
+                </h2>
+                <div class="highlight-text-wrapper reveal">
+                    <span class="highlight-text">empowering research</span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <!-- Stat 1 -->
+                <div class="stat-item reveal">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.5 16C18.5 18.2091 16.7091 20 14.5 20H9.5C7.29086 20 5.5 18.2091 5.5 16C5.5 15.352 5.65415 14.74 5.92889 14.1989L8.5 9.12301V5H7.5C6.94772 5 6.5 4.55228 6.5 4C6.5 3.44772 6.94772 3 7.5 3H16.5C17.0523 3 17.5 3.44772 17.5 4C17.5 4.55228 17.0523 5 16.5 5H15.5V9.12301L18.0711 14.1989C18.3459 14.74 18.5 15.352 18.5 16Z"
+                                stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="98" data-suffix="%">0%</div>
+                    <h3 class="stat-title">Client Satisfaction Rate</h3>
+                    <p class="stat-desc">Consistently delivering reliable results that exceed our clients' scientific
+                        expectations.</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-item reveal" style="transition-delay: 0.2s;">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" stroke="#00B5B5" stroke-width="2" />
+                            <circle cx="12" cy="12" r="5" stroke="#00B5B5" stroke-width="2" />
+                            <circle cx="12" cy="12" r="1" fill="#00B5B5" />
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="12000" data-suffix="+">0+</div>
+                    <h3 class="stat-title">Samples Analyzed</h3>
+                    <p class="stat-desc">Processing thousands of specimens annually with meticulous attention to every
+                        detail.</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-item reveal" style="transition-delay: 0.4s;">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M10 4H4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20C21.1046 20 22 19.1046 22 18V9C22 7.89543 21.1046 7 20 7H12L10 4Z"
+                                stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 11V16M9 13H15" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="250" data-suffix="+">0+</div>
+                    <h3 class="stat-title">Research Projects Completed</h3>
+                    <p class="stat-desc">Successful collaboration on a wide range of complex scientific research
+                        initiatives.</p>
+                </div>
+            </div>
+
+            <div class="section-footer reveal" style="transition-delay: 0.6s;">
+                <p>
+                    <span class="emoji-icon">🧪</span>
+                    Let's make something great work together.
+                    <a href="404.html" class="cta-link">Get Free Quote</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section class="our-services" id="our-services">
+        <div class="container">
+            <div class="services-header">
+                <div class="header-left">
+                    <div class="subheading-pill reveal">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text">Our Services</span>
+                    </div>
+                    <h2 class="section-title white reveal">Reliable testing, analysis <span class="ampersand">&</span>
+                        research solutions</h2>
+                </div>
+                <div class="header-right reveal">
+                    <p class="section-desc">Our laboratory provides reliable testing, precise analysis, & research
+                        support backed by scientific expertise, modern technology.</p>
+                    <a href="404.html" class="btn-primary">
+                        View All Services
+                        <div class="icon-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 01 -->
+                <div class="service-card reveal">
+                    <span class="card-number">01</span>
+                    <h3 class="card-title">Laboratory Testing</h3>
+                    <p class="card-desc">Advanced laboratory testing services tailored to your specific research and
+                        clinical needs.</p>
+                    <div class="card-footer">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M4 7V17M4 7C4 5.89543 4.89543 5 6 5H18C19.1046 5 20 5.89543 20 7V17M4 17C4 18.1046 4.89543 19 6 19H18C19.1046 19 20 18.1046 20 17V7M9 5V19M15 5V19"
+                                    stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <a href="404.html" class="learn-more">
+                            Learn More
+                            <div class="mini-icon-circle">
+                                <svg width="8" height="8" viewBox="0 0 12 12" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 02 -->
+                <div class="service-card reveal">
+                    <span class="card-number">02</span>
+                    <h3 class="card-title">Biomedical Testing</h3>
+                    <p class="card-desc">Comprehensive biomedical analysis to support medical breakthroughs and
+                        diagnostics.</p>
+                    <div class="card-footer">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="#00B5B5" stroke-width="2" />
+                                <circle cx="12" cy="12" r="3" stroke="#00B5B5" stroke-width="2" />
+                                <path d="M12 3V9M12 15V21M3 12H9M15 12H21" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <a href="404.html" class="learn-more">
+                            Learn More
+                            <div class="mini-icon-circle">
+                                <svg width="8" height="8" viewBox="0 0 12 12" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 03 -->
+                <div class="service-card reveal">
+                    <span class="card-number">03</span>
+                    <h3 class="card-title">Quality Control & Validation</h3>
+                    <p class="card-desc">Ensuring the highest standards of data integrity and regulatory compliance.</p>
+                    <div class="card-footer">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <rect x="3" y="4" width="18" height="16" rx="2" stroke="#00B5B5" stroke-width="2" />
+                                <path d="M7 8H17" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <a href="404.html" class="learn-more">
+                            Learn More
+                            <div class="mini-icon-circle">
+                                <svg width="8" height="8" viewBox="0 0 12 12" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-banner reveal">
+                <div class="banner-content">
+                    <div class="banner-left">
+                        <img src="assets/pexels-kindelmedia-8325950.webp" alt="Expert Scientist" class="expert-avatar">
+                        <p class="banner-text">Accurate testing and reliable results made simple - <a href="404.html"
+                                class="expert-link">Connect With Our Experts Today!</a></p>
+                    </div>
+                    <div class="banner-right">
+                        <div class="rating-info">
+                            <div class="rating-val" id="rating-score">0.0/5</div>
+                            <div class="stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#00B5B5">
+                                    <path d="M10 1l2.6 6.3H19l-5.2 3.8 2 6.3-5.8-4.2-5.8 4.2 2-6.3L1 7.3h6.4L10 1z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#00B5B5">
+                                    <path d="M10 1l2.6 6.3H19l-5.2 3.8 2 6.3-5.8-4.2-5.8 4.2 2-6.3L1 7.3h6.4L10 1z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#00B5B5">
+                                    <path d="M10 1l2.6 6.3H19l-5.2 3.8 2 6.3-5.8-4.2-5.8 4.2 2-6.3L1 7.3h6.4L10 1z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#00B5B5">
+                                    <path d="M10 1l2.6 6.3H19l-5.2 3.8 2 6.3-5.8-4.2-5.8 4.2 2-6.3L1 7.3h6.4L10 1z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#00B5B5">
+                                    <path d="M10 1l2.6 6.3H19l-5.2 3.8 2 6.3-5.8-4.2-5.8 4.2 2-6.3L1 7.3h6.4L10 1z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="review-count">Our <span id="review-num">0</span> Reviews</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- Why Choose Us Section Redesign -->
+    <section class="why-choose-us" id="why-choose-us">
+        <div class="choose-bg-pattern"></div>
+        <div class="container choose-container">
+            <div class="choose-left">
+                <div class="image-wrapper-main reveal-item delay-0">
+                    <img src="assets/nurse-holding-tablet-computer-with-scientific-informations-while-chemist-using-microscope-with-chemical-test-tube-near.webp"
+                        alt="stacklyBiotech Scientists" class="main-choose-img">
+                    <div class="working-hours-card reveal-item delay-200">
+                        <div class="card-glow"></div>
+                        <div class="hours-header">
+                            <div class="clock-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <circle cx="12" cy="12" r="9" stroke="white" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <span>Working Hours</span>
+                        </div>
+                        <ul class="hours-list">
+                            <li><span>Mon-Fri:</span> <span>10AM - 6PM</span></li>
+                            <li><span>Sat:</span> <span>10AM - 5PM</span></li>
+                            <li><span>Sun:</span> <span class="closed-label">Closed</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="choose-right">
+                <div class="header-group reveal-item delay-100">
+                    <div class="subheading-pill dark">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text">Why Choose Us</span>
+                    </div>
+                    <h2 class="section-title">Setting benchmarks laboratory research <span class="ampersand">&</span>
+                        <span class="script-highlight">data accuracy</span>
+                    </h2>
+                    <p class="section-desc-dark">Through precision driven processes, validated protocols, and expert
+                        oversight, our laboratory consistently delivers accurate, reliable, and reproducible
+                        research
+                        data.</p>
+                </div>
+
+                <div class="features-split">
+                    <div class="features-list-redesign">
+                        <div class="feature-item-redesign reveal-item delay-300">
+                            <div class="feature-icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                        stroke="#00B5B5" stroke-width="2" />
+                                    <path d="M7 12L10 15L17 8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="feature-info">
+                                <h3>Experienced Scientific Team</h3>
+                                <p>Our team of certified researcher & laboratory professionals brings expertise.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item-redesign reveal-item delay-400">
+                            <div class="feature-icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                        stroke="#00B5B5" stroke-width="2" />
+                                    <path d="M7 12L10 15L17 8" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="feature-info">
+                                <h3>Accuracy & Data Integrity</h3>
+                                <p>Our laboratory follows validated protocols, advanced instrumentation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-image-inset reveal-item delay-500">
+                        <img src="assets/pexels-pavel-danilyuk-8442102.webp" alt="Laboratory Interior">
+                    </div>
+                </div>
+
+                <div class="choose-footer reveal-item delay-500">
+                    <a href="404.html" class="btn-primary">
+                        Learn More
+                        <div class="icon-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                    <div class="expert-profile">
+                        <img src="assets/pexels-kindelmedia-8325752.webp" alt="Dr. Albert Flores" class="profile-img">
+                        <div class="profile-info">
+                            <h4>Dr. Albert Flores</h4>
+                            <p>Chief scientific officer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study-section" id="case-study">
+        <div class="container case-study-container">
+            <div class="case-study-left">
+                <div class="subheading-pill dark reveal-item delay-0">
+                    <span class="pill-dot"></span>
+                    <span class="pill-text">View Case Study</span>
+                </div>
+                <h2 class="section-title reveal-item delay-100">Validated results from trusted <span
+                        class="serif-highlight">laboratory</span> research</h2>
+                <div class="reveal-item delay-200">
+                    <a href="404.html" class="btn-primary">
+                        View All Studies
+                        <div class="icon-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="stats-card-wrapper reveal-item delay-300">
+                    <div class="stats-card-study">
+                        <div class="stats-card-top">
+                            <div class="stats-number" id="stats-study-counter">0%</div>
+                            <div class="overlapping-avatars">
+                                <img src="assets/pexels-kindelmedia-8326702.webp" alt="Scientist" class="avatar-mini">
+                                <img src="assets/pexels-kindelmedia-8326314.webp" alt="Scientist" class="avatar-mini">
+                                <img src="assets/pexels-kindelmedia-8325950.webp" alt="Scientist" class="avatar-mini">
+                                <img src="assets/pexels-kindelmedia-8325752.webp" alt="Scientist" class="avatar-mini">
+                            </div>
+                        </div>
+                        <div class="stats-card-bottom">
+                            <h3>Global Research Partners</h3>
+                            <p>We collaborate with leading scientific institutions worldwide to ensure the highest
+                                standards of research integrity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-study-right">
+                <div class="case-study-grid">
+                    <!-- Card 1 -->
+                    <div class="case-study-card reveal-item delay-100">
+                        <div class="card-image-box">
+                            <img src="assets/virolog-coducting-experiment-course-coronavirus-pandemic-with-micropipette-chemist-modern-laboratory-doing-research-using-dispenser-global-epidemic-with-covid-19.webp"
+                                alt="Biotech Research">
+                            <div class="card-overlay">
+                                <div class="view-circle-btn">View</div>
+                            </div>
+                        </div>
+                        <div class="study-info">
+                            <div class="category">
+                                <span class="category-dot"></span>
+                                Biotech
+                            </div>
+                            <h3>Clinical Biomarker Analysis</h3>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="case-study-card reveal-item delay-200">
+                        <div class="card-image-box">
+                            <img src="assets/pexels-tima-miroshnichenko-9574411.webp" alt="Pharmaceutical Study">
+                            <div class="card-overlay">
+                                <div class="view-circle-btn">View</div>
+                            </div>
+                        </div>
+                        <div class="study-info">
+                            <div class="category">
+                                <span class="category-dot"></span>
+                                Pharmaceutical
+                            </div>
+                            <h3>Pharmaceutical Stability Testing</h3>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="case-study-card reveal-item delay-300">
+                        <div class="card-image-box">
+                            <img src="assets/pexels-cottonbro-5867737.webp" alt="Genetic Research">
+                            <div class="card-overlay">
+                                <div class="view-circle-btn">View</div>
+                            </div>
+                        </div>
+                        <div class="study-info">
+                            <div class="category">
+                                <span class="category-dot"></span>
+                                Genetics
+                            </div>
+                            <h3>Genome Sequencing Trends</h3>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="case-study-card reveal-item delay-400">
+                        <div class="card-image-box">
+                            <img src="assets/pexels-edward-jenner-4031320.webp" alt="Microbiology Research">
+                            <div class="card-overlay">
+                                <div class="view-circle-btn">View</div>
+                            </div>
+                        </div>
+                        <div class="study-info">
+                            <div class="category">
+                                <span class="category-dot"></span>
+                                Microbiology
+                            </div>
+                            <h3>Advanced Pathogen Screening</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="study-bottom-banner reveal-item delay-400">
+            <div class="free-pill">Free</div>
+            <p class="banner-text">Step into the world of scientific discovery. Check out our research case studies
+                now!</p>
+        </div>
+    </section>
+
+    <!-- Our Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="features-header">
+                <div class="features-header-left">
+                    <div class="subheading-pill reveal-item delay-0">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text">Our Features</span>
+                    </div>
+                    <h2 class="section-title reveal-item delay-100">Reliable features that drive<br><span
+                            class="serif-highlight">scientific excellence</span></h2>
+                </div>
+                <div class="features-header-right reveal-item delay-200">
+                    <p>We deliver dependable laboratory solutions through modern equipment, expert teams, and
+                        uncompromising quality standards.</p>
+                    <a href="404.html" class="btn-primary">
+                        Contact Us
+                        <div class="icon-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <!-- Column 1: Video Card -->
+                <div class="feature-card video-card reveal-item delay-0">
+                    <div class="video-image-wrapper">
+                        <img src="assets/group-scientists-wearing-lab-coat-working-laboratory-while-examining-biochemistry-sample-test-tube-scientific-instruments.webp"
+                            alt="Scientists working in laboratory">
+                        <div class="video-btn-container">
+                            <div class="rotating-text">
+                                <svg viewBox="0 0 100 100" width="160" height="160">
+                                    <defs>
+                                        <path id="circlePath"
+                                            d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0 " />
+                                    </defs>
+                                    <text font-size="11">
+                                        <textPath xlink:href="#circlePath">
+                                            Watch Our Video • Watch Our Video •
+                                        </textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                            <div class="video-circle-bg">
+                                <svg width="20" height="24" viewBox="0 0 20 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 12L0 23.2583L0 0.741669L20 12Z" fill="white" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-grid-subcolumn" style="display: contents;">
+                    <!-- Column 2 -->
+                    <div class="feature-flex-column" style="display: flex; flex-direction: column; gap: 30px;">
+                        <!-- Top Card: Team Stats -->
+                        <div class="feature-card stats-feature-card reveal-item delay-100">
+                            <div class="team-avatars">
+                                <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Team member">
+                                <img src="assets/pexels-klaus-nielsen-6303775.webp" alt="Team member">
+                                <img src="assets/pexels-pavel-danilyuk-8442102.webp" alt="Team member">
+                                <img src="assets/nurse-holding-tablet-computer-with-scientific-informations-while-chemist-using-microscope-with-chemical-test-tube-near.webp" alt="Team member">
+                            </div>
+                            <div class="count-number" id="stats-team-counter">0+</div>
+                            <div class="count-label">Experienced Team Members</div>
+                        </div>
+
+                        <!-- Bottom Card: Contact -->
+                        <div class="feature-card contact-feature-card reveal-item delay-300">
+                            <div>
+                                <h3>Contact Us Today!</h3>
+                                <p>Contact us today to schedule a consultation or request a quote.</p>
+                                <a href="404.html" class="contact-cta-btn">
+                                    Call: +(123) 456-789
+                                    <div class="icon-circle-white">
+                                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                </a>
+                            </div>
+                            <img src="assets/microscop.webp" alt="Microscope graphic" class="microscope-floating">
+                        </div>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div class="feature-flex-column" style="display: flex; flex-direction: column; gap: 30px;">
+                        <!-- Top Card: List -->
+                        <div class="feature-card list-feature-card reveal-item delay-200">
+                            <h3>Certified Quality Standards</h3>
+                            <ul class="feature-list">
+                                <li>
+                                    <div class="check-icon">
+                                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 5L4.33333 8.33333L11 1.66667" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    Adherence globally recognize laboratory
+                                </li>
+                                <li>
+                                    <div class="check-icon">
+                                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 5L4.33333 8.33333L11 1.66667" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    All procedures are scientifically validated
+                                </li>
+                                <li>
+                                    <div class="check-icon">
+                                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M1 5L4.33333 8.33333L11 1.66667" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    Routine internal and external audits
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Bottom Card: Image -->
+                        <div class="feature-card feature-image-card reveal-item delay-400">
+                            <img src="assets/nurse-holding-tablet-computer-with-scientific-informations-while-chemist-using-microscope-with-chemical-test-tube-near.webp"
+                                alt="Scientist using microscope">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-footer reveal-item delay-400">
+                <div class="footer-avatar">🤝</div>
+                <p>Let's make something great work together. <a href="404.html" class="quote-link">Get Free
+                        Quote</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Video CTA Section -->
+    <section class="video-cta-section" id="video-cta">
+        <div class="container">
+            <div class="video-banner-container reveal-item delay-0">
+                <img src="assets/front-view-middle-aged-scientist-special-suit-sitting-holding-flasks-with-solutions.webp"
+                    alt="Scientist in professional suit with research solutions">
+                <div class="video-banner-overlay">
+                    <div class="play-button-main">PLAY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="pricing-header">
+                <div class="subheading-pill dark reveal-item delay-0">
+                    <span class="pill-dot"></span>
+                    <span class="pill-text">Our Pricing Plans</span>
+                </div>
+                <h2 class="section-title reveal-item delay-100">Transparent pricing design for<br><span
+                        class="serif-highlight">research & testing</span></h2>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic Plan -->
+                <div class="pricing-card reveal-item delay-200">
+                    <div class="card-header-top">
+                        <div class="plan-icon-box blue">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                                    stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M19.4 15L21.4 16.2L19.4 17.4L18.2 19.4L17 17.4L15 16.2L17 15L18.2 13L19.4 15Z"
+                                    stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path
+                                    d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"
+                                    stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="plan-meta">
+                            <span class="plan-category">Essential Testing</span>
+                            <h3 class="plan-title">Basic Research Plan</h3>
+                        </div>
+                    </div>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">199.00</span>
+                        <span class="period">/Per Month</span>
+                    </div>
+                    <div class="plan-features">
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Custom research protocols
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Regulatory & compliance guidance
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Comprehensive laboratory analysis
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="404.html" class="btn-card-cta">
+                        Get Started With Plan
+                        <div class="arrow-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="pricing-card active-card reveal-item delay-300">
+                    <div class="card-header-top">
+                        <div class="plan-icon-box teal">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                    stroke="#00B5B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 6V12L16 14" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 12L7 12M17 12L16 12M12 8L12 7M12 17L12 16" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="plan-meta">
+                            <span class="plan-category">Most Popular Choice</span>
+                            <h3 class="plan-title">Standard Research Plan</h3>
+                        </div>
+                    </div>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">399.00</span>
+                        <span class="period">/Per Month</span>
+                    </div>
+                    <div class="plan-features">
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Custom research protocols
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Regulatory & compliance guidance
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Comprehensive laboratory analysis
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="404.html" class="btn-card-cta">
+                        Get Started With Plan
+                        <div class="arrow-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Advanced Plan -->
+                <div class="pricing-card reveal-item delay-400">
+                    <div class="card-header-top">
+                        <div class="plan-icon-box blue-dark">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 12H5L7 19L11 5L13 15L15 10L17 12H20" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="plan-meta">
+                            <span class="plan-category">Complex Research</span>
+                            <h3 class="plan-title">Advanced Research Plan</h3>
+                        </div>
+                    </div>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">599.00</span>
+                        <span class="period">/Per Month</span>
+                    </div>
+                    <div class="plan-features">
+                        <h4>What's included:</h4>
+                        <ul>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Custom research protocols
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Regulatory & compliance guidance
+                            </li>
+                            <li>
+                                <div class="check-circle">
+                                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 4L3.66667 6.66667L9 1.33333" stroke="white" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                Comprehensive laboratory analysis
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#" class="btn-card-cta">
+                        Get Started With Plan
+                        <div class="arrow-circle">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.5M9.5 2.5V7.5" stroke="#00B5B5" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pricing-footer-info reveal-item delay-500">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" stroke="#00B5B5" stroke-width="2" />
+                            <path d="M16 2V6M8 2V6M3 10H21" stroke="#00B5B5" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <span>Get 30 day free trial</span>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9" stroke="#00B5B5" stroke-width="2" />
+                            <path d="M12 7V12L15 15" stroke="#00B5B5" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span>No any hidden fee pay</span>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke="#00B5B5" stroke-width="2" />
+                            <path d="M12 8V12L15 15" stroke="#00B5B5" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span>You can cancel anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book An Appointment Section -->
+    <section class="appointment-section" id="appointment">
+        <div class="container">
+            <div class="appointment-card reveal-item delay-0">
+                <div class="appointment-bg-image"></div>
+                <div class="appointment-content-wrapper">
+                    <div class="appointment-left">
+                        <div class="subheading-pill reveal-item delay-100">
+                            <span class="pill-dot"></span>
+                            <span class="pill-text">Book An Appointment</span>
+                        </div>
+                        <h2 class="main-headline-white reveal-item delay-200">Connect with expert for
+                            reliable<br><span class="serif-highlight">laboratory solutions</span></h2>
+                        <p class="appointment-desc reveal-item delay-300">Get in touch with our scientific experts
+                            for reliable laboratory services backed by precision, quality standards, and proven
+                            expertise.</p>
+
+                        <div class="reveal-item delay-400">
+                            <a href="404.html" class="btn-primary">
+                                Book An Appointment
+                                <div class="icon-circle">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#00B5B5" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="appointment-features-grid">
+                            <div class="appointment-feature-item reveal-item delay-500">
+                                <div class="feature-icon-circle">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14.5 14.5L19 19" stroke="#00B5B5" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                        <path
+                                            d="M10 16C13.3137 16 16 13.3137 16 10C16 6.68629 13.3137 4 10 4C6.68629 4 4 6.68629 4 10C4 13.3137 6.68629 16 10 16Z"
+                                            stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h3>Easy Scheduling</h3>
+                                    <p>Consultation quickly through our online form or by contacting.</p>
+                                </div>
+                            </div>
+                            <div class="appointment-feature-item reveal-item delay-500">
+                                <div class="feature-icon-circle">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 21L12 18L21 21V5L12 2L3 5V21Z" stroke="#00B5B5" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M12 2V18" stroke="#00B5B5" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h3>24/7 Support</h3>
+                                    <p>Our specialist provide guidance tailored your project needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="appointment-right reveal-item delay-300">
+                        <img src="assets/book-appointment-image-elite.webp" alt="Scientific Experts"
+                            class="experts-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Testimonials Section -->
+    <section class="testimonials-section thick-padding" id="testimonials">
+        <div class="container relative">
+            <div class="testimonials-header">
+                <div class="header-left reveal-item delay-0">
+                    <div class="subheading-pill">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text">Our Testimonials</span>
+                    </div>
+                    <h2 class="section-title-dark">Sharing stories of precision,<br>quality, <span
+                            class="serif-teal-italic">& research</span></h2>
+                </div>
+                <div class="header-right reveal-item delay-100">
+                    <p class="section-desc-dark">Discover how our commitment to accuracy, scientific integrity, and
+                        innovative research has delivered exceptional results for clients worldwide.</p>
+                    <a href="404.html" class="btn-primary">
+                        View All Testimonials
+                        <div class="icon-circle-white">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 10L10 2M10 2H4M10 2V8" stroke="#15b2b2" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="testimonials-slider-wrapper">
+                <div class="testimonials-slider-container">
+                    <div class="testimonials-track" id="testimonialTrack">
+                        <!-- Card 1 -->
+                        <div class="testimonial-card reveal-item delay-100">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" From sample submission to final analysis, process was
+                                transparent & efficient. The quality of results supported key decisions in our
+                                product development cycle. "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Sofia Martinez</span>
+                                        <span class="author-title">R&D Manager</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/pexels-kindelmedia-8326702.webp" alt="Sofia Martinez"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="testimonial-card reveal-item delay-200">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" Their analytical precision and compliance-focused approach make
+                                them a trusted partner for pharmaceutical testing. We value their consistency. "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Jonathan Brooks</span>
+                                        <span class="author-title">Product Lead</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/pexels-kindelmedia-8325752.webp" alt="Jonathan Brooks"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="testimonial-card reveal-item delay-300">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" Working with their laboratory team has been an excellent
+                                experience. They demonstrate strong regulatory knowledge, meticulous documentation.
+                                "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Prof. Arjun Malhotra</span>
+                                        <span class="author-title">Department of life science</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/pexels-klaus-nielsen-6303775.webp" alt="Prof. Arjun Malhotra"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="testimonial-card reveal-item delay-100">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" Their molecular research data accuracy has transformed our
+                                clinical trials. A level of precision that is truly world-class. "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Dr. Sarah Johnson</span>
+                                        <span class="author-title">Principal Investigator</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/pexels-shkrabaanthony-6749773.webp" alt="Dr. Sarah Johnson"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="testimonial-card reveal-item delay-200">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" Reliability and scientific integrity are hard to come by. This
+                                team delivers both every single time without fail. "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Michael Chang</span>
+                                        <span class="author-title">Biotech Operations</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/front-view-middle-aged-scientist-special-suit-sitting-holding-flasks-with-solutions.webp" alt="Michael Chang"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card 6 -->
+                        <div class="testimonial-card reveal-item delay-300">
+                            <div class="card-stars">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="#15b2b2">
+                                    <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                                </svg>
+                            </div>
+                            <p class="quote-text">" The automation and scalability of their platform is incredible.
+                                It has cut our research time by half. Highly recommended! "</p>
+                            <div class="testimonial-footer">
+                                <div class="author-box">
+                                    <div class="author-details">
+                                        <span class="author-name">Emily Watson</span>
+                                        <span class="author-title">Lab Director</span>
+                                    </div>
+                                    <div class="author-image-wrapper">
+                                        <img src="assets/pexels-pavel-danilyuk-8442102.webp" alt="Emily Watson"
+                                            class="author-img">
+                                        <div class="quote-badge">
+                                            <svg width="10" height="10" viewBox="0 0 20 20" fill="white">
+                                                <path
+                                                    d="M14 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L10 17h3l1-3h1l-1 3ZM3 17h3a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H2a3 3 0 0 0-3 3v4a3 3 0 0 0 1.25 2.45L-1 17h3l1-3h1l-1 3Z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slider Control Icon -->
+                <div class="slider-indicator-floating">
+                    <svg width="40" height="40" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="50" height="50" rx="10" fill="#9db5e6" />
+                        <path d="M15 25H35" stroke="white" stroke-width="3" stroke-linecap="round" />
+                        <path d="M25 15L35 25L25 35" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="testimonial-bottom-banner reveal-item delay-300">
+                <div class="banner-row-top">
+                    <div class="banner-author-small">
+                        <img src="assets/pexels-kindelmedia-8325950.webp" alt="Expert" class="avatar-small">
+                    </div>
+                    <div class="banner-call-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#15b2b2" />
+                            <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <p class="banner-message">Accurate testing and reliable results made simple - <a href="404.html"
+                            class="teal-link">Connect With Our Experts Today!</a></p>
+                </div>
+
+                <div class="banner-row-bottom" id="ratingTrigger">
+                    <div class="rating-display">
+                        <span class="rating-number" id="ratingCounter">0.0</span>/5
+                        <div class="rating-stars-small">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="#15b2b2">
+                                <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                            </svg>
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="#15b2b2">
+                                <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                            </svg>
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="#15b2b2">
+                                <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                            </svg>
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="#15b2b2">
+                                <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                            </svg>
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="#15b2b2">
+                                <path d="M10 1L13 7L19 8L15 13L16 19L10 16L4 19L5 13L1 8L7 7L10 1Z" />
+                            </svg>
+                        </div>
+                        <span class="review-text">Our <span id="reviewsCounter">0</span> Reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <!-- Our Achievement Section -->
+    <section class="achievement-section thick-padding" id="achievements">
+        <div class="containerWide">
+            <div class="achievement-header reveal-item delay-0">
+                <div class="subheading-pill">
+                    <span class="pill-dot"></span>
+                    <span class="pill-text">OUR ACHIEVEMENT</span>
+                </div>
+                <h2 class="section-title-dark">Awards and laboratory recognition for excellence</h2>
+            </div>
+
+            <div class="achievement-content-grid">
+                <!-- Left Column: Dynamic Display Card -->
+                <div class="achievement-display reveal-item delay-200">
+                    <div class="display-container" id="achievementDisplay">
+                        <div class="display-image-box">
+                            <img src="assets/lab-technicians-talking-video-call-with-professional-chemist-doctor-explaning-vaccine-reactions.webp"
+                                alt="Award Ceremony" id="awardImage">
+                        </div>
+                        <div class="teal-info-box">
+                            <h1 class="outline-year" id="awardYear">1999</h1>
+                            <div class="award-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="7"></circle>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                </svg>
+                            </div>
+                            <p class="award-desc" id="awardDescription">Best laboratory ever - recognized for our
+                                commitment to precision and excellence in research services.</p>
+                            <a href="404.html" class="know-more">KNOW MORE +</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive List -->
+                <div class="achievement-list reveal-item delay-400">
+                    <div class="achievement-list-intro">
+                        <p class="section-desc-dark">We believe that everyone deserves reliable, accurate, and
+                            timely
+                            laboratory services every single day. Our mission is to provide high-quality testing,
+                            professional expertise.</p>
+                    </div>
+                    <div class="achievement-item-row active" data-index="0">
+                        <span class="achievement-year">1999</span>
+                        <h3 class="achievement-title">Best laboratory ever</h3>
+                    </div>
+                    <div class="achievement-item-row" data-index="1">
+                        <span class="achievement-year">2000</span>
+                        <h3 class="achievement-title">Best technology Award</h3>
+                    </div>
+                    <div class="achievement-item-row" data-index="2">
+                        <span class="achievement-year">2002</span>
+                        <h3 class="achievement-title">Excellence in customer service</h3>
+                    </div>
+                    <div class="achievement-item-row" data-index="3">
+                        <span class="achievement-year">2004</span>
+                        <h3 class="achievement-title">Best project partner</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Latest News Section -->
+    <section class="news-section thick-padding" id="news">
+        <div class="containerWide">
+            <div class="news-header reveal-item delay-0">
+                <div class="header-left">
+                    <div class="subheading-pill">
+                        <span class="pill-dot"></span>
+                        <span class="pill-text">OUR LATEST NEWS</span>
+                    </div>
+                    <h2 class="section-title-dark">Articles & blog posts <br>with useful information</h2>
+                </div>
+                <div class="header-right">
+                    <a href="404.html" class="btn-dark-pill">
+                        VIEW ALL POST
+                        <span class="btn-plus">+</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <div class="news-card reveal-item delay-100">
+                    <div class="news-image-wrapper">
+                        <img src="assets/pexels-kindelmedia-8326314.webp" alt="Agriculture News" class="news-img">
+                        <div class="news-badges">
+                            <span class="badge-category">AGRICULTURE</span>
+                            <span class="badge-date">25 NOV, 2025</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-author">BY LABOZENPBM</span>
+                        <h3 class="news-title">Clinical Research Compliance Manual</h3>
+                        <a href="404.html" class="news-link">KNOW MORE <small>+</small></a>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-card reveal-item delay-200">
+                    <div class="news-image-wrapper">
+                        <img src="assets/pexels-edward-jenner-4031320.webp" alt="Bacteria News" class="news-img">
+                        <div class="news-badges">
+                            <span class="badge-category">BACTERIA</span>
+                            <span class="badge-date">21 NOV, 2025</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-author">BY BRADY</span>
+                        <h3 class="news-title">AI and Chemistry Transform Laboratories.</h3>
+                        <a href="404.html" class="news-link">KNOW MORE <small>+</small></a>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-card reveal-item delay-300">
+                    <div class="news-image-wrapper">
+                        <img src="assets/nurse-holding-tablet-computer-with-scientific-informations-while-chemist-using-microscope-with-chemical-test-tube-near.webp"
+                            alt="Biotech News" class="news-img">
+                        <div class="news-badges">
+                            <span class="badge-category">BIOTECH</span>
+                            <span class="badge-date">21 NOV, 2025</span>
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-author">BY COLLINS</span>
+                        <h3 class="news-title">Virtual Lab Simulations for Reliable Science</h3>
+                        <a href="404.html" class="news-link">KNOW MORE <small>+</small></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="containerWide">
+            <!-- Top Tier: Newsletter -->
+            <div class="footer-top reveal-item delay-0">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Stay updated with the latest <br>research insights</h2>
+                    <form class="newsletter-form">
+                        <div class="input-wrapper">
+                            <input type="email" placeholder="Enter Email Address*" required>
+                            <button type="button" onclick="var e=this.closest('.newsletter-form').querySelector('input[type=email]').value; if(e){location.href='404.html?email='+encodeURIComponent(e);}else{alert('Please enter your email');}" class="newsletter-btn">
+                                Subscribe
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Middle Tier: Main Links -->
+            <div class="footer-middle">
+                <div class="footer-grid">
+                    <!-- Column 1: Brand & Hours -->
+                    <div class="footer-col reveal-item delay-100">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <a href="index.html" class="logo-link">
+                                    <img src="assets/logo.webp" alt="stacklyBiotech Logo" class="brand-logo">
+                                </a>
+                            </div>
+                            <p class="brand-desc">We support discovery across healthcare, biotechnology, & sciences.
+                            </p>
+                        </div>
+                        <div class="working-hours">
+                            <h3 class="footer-subheading">Working Hours:</h3>
+                            <div class="hours-box">
+                                <ul class="hours-list">
+                                    <li><span>Monday - Friday:-</span> <span>10:00 - 05:00</span></li>
+                                    <li><span>Saturday:-</span> <span>10:00 - 04:00</span></li>
+                                    <li><span>Sunday:-</span> <span class="closed">Closed</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Quick Links -->
+                    <div class="footer-col reveal-item delay-200">
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><span class="dot-icon"></span> Home</a></li>
+                            <li><a href="aboutus.html"><span class="dot-icon"></span> About Us</a></li>
+                            <li><a href="services.html"><span class="dot-icon"></span> Our Services</a></li>
+                            <li><a href="index.html#case-study"><span class="dot-icon"></span> Case Studies</a></li>
+                            <li><a href="contactus.html"><span class="dot-icon"></span> Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Our Services -->
+                    <div class="footer-col reveal-item delay-300">
+                        <h3 class="footer-heading">Our Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="404.html"><span class="dot-icon"></span> Diagnostic Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Laboratory Analysis</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Industrial Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Clinical Testing</a></li>
+                            <li><a href="404.html"><span class="dot-icon"></span> Chemical Testing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Socials -->
+                    <div class="footer-col reveal-item delay-400">
+                        <h3 class="footer-heading">Follow Us On Social</h3>
+                        <p class="social-desc">Connect with us online for updates, breakthroughs, & lab highlights.
+                        </p>
+                        <div class="social-icons">
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.778 1.163-4.931 1.163-4.931s-.297-.594-.297-1.47c0-1.378.799-2.406 1.792-2.406.845 0 1.254.634 1.254 1.396 0 .85-.54 2.122-.82 3.3-.233.985.493 1.787 1.465 1.787 1.758 0 3.109-1.854 3.109-4.531 0-2.369-1.702-4.026-4.133-4.026-2.817 0-4.471 2.112-4.471 4.297 0 .85.327 1.762.736 2.259.08.098.092.184.068.283l-.273 1.109c-.044.181-.144.22-.333.133-1.24-.576-2.012-2.384-2.012-3.837 0-3.123 2.27-5.992 6.544-5.992 3.435 0 6.105 2.448 6.105 5.719 0 3.414-2.152 6.163-5.138 6.163-1.003 0-1.946-.521-2.268-1.135l-.615 2.344c-.222.853-.822 1.924-1.226 2.583C10.077 21.893 11.021 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="404.html" class="social-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.013 3.584-.07 4.85c-.054 1.17-.249 1.805-.413 2.227-.217.562-.477.96-.896 1.382-.419.419-.818.679-1.381.896-.422.164-1.057.36-2.227.413-1.266.057-1.646.07-4.85.07s-3.584-.013-4.85-.07c-1.17-.054-1.805-.249-2.227-.413-.562-.217-.96-.477-1.382-.896-.419-.42-.679-.819-.896-1.381-.164-.422-.36-1.057-.413-2.227-.057-1.266-.07-1.646-.07-4.85s.013-3.584.07-4.85c.054-1.17.249-1.805.415-2.227.217-.562.477-.96.896-1.382.42-.419.819-.679 1.381-.896.422-.164 1.057-.36 2.227-.413 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.277.057-2.148.261-2.911.558-.788.306-1.457.715-2.123 1.382-.667.666-1.076 1.335-1.382 2.123-.297.763-.501 1.634-.558 2.911-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.057 1.277.261 2.148.558 2.911.306.788.715 1.457 1.382 2.123.666.667 1.335 1.076 2.123 1.382.763.297 1.634.501 2.911.558 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.277-.057 2.148-.261 2.911-.558.788-.306 1.457-.715 2.123-1.382.667-.666 1.076-1.335 1.382-2.123.297-.763.501-1.634.558-2.911.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.057-1.277-.261-2.148-.558-2.911-.306-.788-.715-1.457-1.382-2.123-.666-.667-1.335-1.076-2.123-1.382-.763-.297-1.634-.501-2.911-.558-1.28-.058-1.688-.072-4.947-.072zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Tier: Copyright -->
+            <div class="footer-bottom reveal-item delay-500">
+                <div class="copyright-content">
+                    <p>Copyright © 2026 All Rights Reserved.</p>
+                    <div class="footer-legal">
+                        <a href="404.html">Privacy Policy</a>
+                        <span class="sep">•</span>
+                        <a href="404.html">Legal Documents</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
